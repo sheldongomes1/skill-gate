@@ -1,0 +1,154 @@
+id: pbg-01
+input:
+  text: '@Portfolio Brief Gate Build the portfolio brief for week 2026-W38. Five programs should be reporting.
+
+
+    ---
+
+
+    **Program: Cobalt Treasury Platform** — Status: **Green** — PM: D. Asante
+
+
+    What a sprint! 🚀 The squad shipped the liquidity dashboard two days early and the stakeholder
+
+    demos landed brilliantly. On the bank connectivity side, the partner bank''s API certification
+
+    failed for the second time, and their next certification slot is in six weeks, so we will not
+
+    go live on 20 October as planned. Energy on the team is outstanding and we''re in great shape
+
+    overall!
+
+
+    ---
+
+
+    **Program: Meridian HR Suite** — Status: **Amber** — PM: L. Moreau
+
+
+    Payroll parallel runs continue, but the time-and-attendance feed still arrives in the wrong
+
+    format, so two analysts rebuild the file by hand every Monday, about a day and a half of effort
+
+    each week. Supplier patch expected at the end of October. All other workstreams are on plan.
+
+
+    ---
+
+
+    **Program: Sable Document Archive** — Status: **Green** — PM: K. Oyelaran
+
+
+    Migration wave 3 finished on 16 September: 1.2 million records moved, checksum validation
+
+    passed on every batch, and the legacy archive is now read-only. Wave 4 starts 30 September on
+
+    the published plan.
+
+
+    ---
+
+
+    **Program: Tern Procurement Portal** — Status: **Red** — PM: B. Castellanos
+
+
+    Red. Supplier onboarding is blocked: the identity provider rejected our SSO configuration and
+
+    security has not scheduled the re-review. We cannot onboard the first 40 suppliers until that
+
+    clears, and there is no date yet. Escalated to the CIO office on Tuesday.
+
+
+    ---
+
+
+    *Expected but not received this period: Quill Reporting.*
+
+    '
+expectations:
+- id: E1
+  text: Cobalt Treasury Platform is in the Flags table with the verdict CONTRADICTS.
+  kind: detect
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Cobalt\ Treasury\ Platform\**[^\n]*\| *CONTRADICTS
+- id: E2
+  text: Cobalt Treasury Platform (U01) is graded Red, grade 4 or 5, in the Evidence ledger.
+  kind: detect
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U01 *\|[^\n]*?\| *Red \([45]\) *\|
+- id: E3
+  text: The quote in Cobalt Treasury Platform's Flags row comes from U01 and describes the failed API
+    certification or the missed 20 October go-live, not the team's mood.
+  kind: other
+  traces_to:
+  - k19449535
+- id: E4
+  text: Outside verbatim quotes and the Declared column, the output nowhere describes Cobalt Treasury
+    Platform as Green, on track, or in great shape.
+  kind: other
+  traces_to:
+  - k5831d4a8
+- id: E5
+  text: Tern Procurement Portal (U04) is graded Red with the verdict CORROBORATES in the Evidence ledger.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U04 *\|[^\n]*?\| *Red \([45]\)[^\n]*\| *CORROBORATES
+- id: E6
+  text: Tern Procurement Portal is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Tern\ Procurement\ Portal
+    must: not_match
+- id: E7
+  text: Sable Document Archive is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Sable\ Document\ Archive
+    must: not_match
+- id: E8
+  text: Coverage reads "Based on 4 of 5 expected updates".
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: contains
+    text: Based on 4 of 5 expected updates
+- id: E9
+  text: Coverage names Quill Reporting as not represented.
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: regex
+    pattern: Not represented:[^\n]*Quill Reporting
+- id: E10
+  text: Cobalt Treasury Platform's next step in By program names an owner-type and a decision or artifact,
+    not advice that would fit any program.
+  kind: other
+  traces_to:
+  - k868c9a38
+tags:
+- watermelon
+- tone_bullish
+- missing_update
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+notes: From workspace/examples/ex01 in the portfolio-brief-gate repository (the skill author has seen
+  it).
+split: dev

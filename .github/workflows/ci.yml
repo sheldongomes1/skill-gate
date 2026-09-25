@@ -25,7 +25,10 @@ jobs:
           receipts=$(find . -path ./.venv -prune -o -path '*/receipts/*/receipt.json' -print)
           test -n "$receipts"
           for r in $receipts; do skillgate verify-receipt "$r"; done
-      - name: Check the demo receipts are not stale
+      - name: Check the example, demo and dogfood receipts are not stale
         run: |
           set -euo pipefail
-          for d in examples/refund-triage; do (cd "$d" && skillgate check-stale); done
+          for d in examples/refund-triage demo subjects/portfolio-brief-gate-workspace; do
+            (cd "$d" && skillgate check-stale)
+          done
+          (cd demo && skillgate --config skillgate.v1.yaml check-stale)

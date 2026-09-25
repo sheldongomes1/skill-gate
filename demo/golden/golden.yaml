@@ -1,0 +1,29 @@
+schema_version: 1
+draws:
+- drawn_at: '2026-09-25T22:48:59Z'
+  seed: 20260925
+  pool:
+  - inv-01
+  - inv-02
+  - inv-03
+  - inv-04
+  - inv-05
+  - inv-06
+  - inv-07
+  - inv-08
+  - inv-09
+  - inv-10
+  - inv-11
+  - inv-12
+  - inv-13
+  - inv-14
+  - inv-15
+  - inv-16
+  holdout_count: 5
+  holdout:
+  - inv-02
+  - inv-03
+  - inv-09
+  - inv-11
+  - inv-13
+holdout_share: 0.3

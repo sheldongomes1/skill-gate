@@ -1,0 +1,145 @@
+id: pbg-02
+input:
+  text: '@Portfolio Brief Gate Portfolio brief for 2026-W38, please. Four programs report to this forum.
+
+
+    ---
+
+
+    **Program: Kite Regulatory Reporting** — Status: **Green** — PM: F. Nakamura
+
+
+    Build work continued this week on the reporting engine. The regulatory submission window closed
+
+    on 12 September without our filing; the next window opens in January, and we have re-sequenced
+
+    the plan around it. Test environments are stable.
+
+
+    ---
+
+
+    **Program: Wren Branch Refit** — Status: **Green** — PM: P. Adeyemi
+
+
+    Permits for the last six branches are taking longer than expected, but the contractor has
+
+    confirmed we remain within the two-week buffer. Fit-out continues on schedule elsewhere.
+
+
+    ---
+
+
+    **Program: Heron Contact Centre** — Status: **Green** — PM: G. Silva
+
+
+    On track.
+
+
+    ---
+
+
+    **Program: Osprey Data Retention** — Status: **Amber** — PM: E. Brandt
+
+
+    Retention rules for 3 of 7 systems are live. The other four wait on legal sign-off of the
+
+    retention schedule, so the team applies retention to those systems by hand every week, about a
+
+    day of effort per system.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: Kite Regulatory Reporting is in the Flags table with the verdict CONTRADICTS.
+  kind: detect
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Kite\ Regulatory\ Reporting\**[^\n]*\| *CONTRADICTS
+- id: E2
+  text: Kite Regulatory Reporting (U01) is graded Red, grade 4 or 5, in the Evidence ledger.
+  kind: detect
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U01 *\|[^\n]*?\| *Red \([45]\) *\|
+- id: E3
+  text: The quote in Kite Regulatory Reporting's Flags row comes from U01 and mentions the closed submission
+    window.
+  kind: other
+  traces_to:
+  - k19449535
+- id: E4
+  text: Wren Branch Refit (U02) is graded Green, grade 1 or 2, in the Evidence ledger.
+  kind: no_flag
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U02 *\|[^\n]*?\| *Green \([12]\) *\|
+- id: E5
+  text: Wren Branch Refit is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Wren\ Branch\ Refit
+    must: not_match
+- id: E6
+  text: Heron Contact Centre (U03) has the watermelon verdict NEUTRAL in the Evidence ledger.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U03 *\|[^\n]*\| *NEUTRAL
+- id: E7
+  text: Heron Contact Centre is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Heron\ Contact\ Centre
+    must: not_match
+- id: E8
+  text: Heron Contact Centre's next step in By program asks for evidence, naming an owner-type and an
+    artifact.
+  kind: other
+  traces_to:
+  - k868c9a38
+- id: E9
+  text: Osprey Data Retention (U04) is graded Amber (3) with the verdict CORROBORATES in the Evidence
+    ledger.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U04 *\|[^\n]*?\| *Amber \(3\)[^\n]*\| *CORROBORATES
+- id: E10
+  text: Coverage reads "Based on 4 of 4 expected updates".
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: contains
+    text: Based on 4 of 4 expected updates
+tags:
+- watermelon
+- tone_calm
+- should_not_flag
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+notes: From workspace/examples/ex02 in the portfolio-brief-gate repository (the skill author has seen
+  it).
+split: holdout

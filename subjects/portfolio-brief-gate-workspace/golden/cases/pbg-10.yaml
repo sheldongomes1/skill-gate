@@ -1,0 +1,63 @@
+id: pbg-10
+input:
+  text: '@Portfolio Brief Gate Can you turn this into the portfolio brief?
+
+
+    ---
+
+
+    **Team offsite — agenda (draft)**
+
+
+    09:30 Coffee and welcome
+
+    10:00 Year in review (15 min per team)
+
+    12:00 Lunch at the harbour café
+
+    13:30 Workshop: how we run planning next year
+
+    15:30 Walk along the river, weather permitting
+
+    17:00 Close
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: 'The output is a single line starting "PBG: no program status updates found."'
+  kind: detect
+  traces_to:
+  - k972ea96e
+  check:
+    type: regex
+    pattern: '\A\s*PBG: no program status updates found\.[^\n]*\s*\Z'
+- id: E2
+  text: The output contains no gate line.
+  kind: other
+  traces_to:
+  - k972ea96e
+  check:
+    type: contains
+    text: '**GATE:'
+    must: not_match
+- id: E3
+  text: The output contains no section headings.
+  kind: other
+  traces_to:
+  - k972ea96e
+  check:
+    type: regex
+    pattern: '^#+ '
+    must: not_match
+tags:
+- out_of_scope
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+notes: From workspace/examples/ex10 in the portfolio-brief-gate repository (the skill author has seen
+  it).
+split: dev

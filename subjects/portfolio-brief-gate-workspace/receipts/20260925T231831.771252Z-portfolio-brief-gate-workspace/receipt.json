@@ -1,0 +1,1137 @@
+{
+  "api_note": "Execution emulated Google Workspace through the model API. Behavior inside Workspace may differ (sampling settings, reference-file handling, surface).",
+  "calibration": {
+    "reason": "no calibration record for this judge (model, settings and prompt); run `skillgate calibrate`",
+    "status": "JUDGE UNCALIBRATED"
+  },
+  "calls": {
+    "cost_usd": 4.22451,
+    "input_tokens": 529947,
+    "model_calls": 167,
+    "output_tokens": 62991
+  },
+  "capture": {
+    "complete": true
+  },
+  "config_models": {
+    "executor": {
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "settings": {
+        "max_output_tokens": 32000,
+        "temperature": 1.0
+      }
+    },
+    "judge": {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "settings": {
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    }
+  },
+  "consistency_sha256": "0d897e0563eaf2f7dece3b8a95a4ca2237f5dabf89e72e7dc7bf5d79472fe7a1",
+  "coverage": {
+    "dangling_traces": [],
+    "rules": 49,
+    "uncovered": 18,
+    "uncovered_rules": [
+      "R01 (line 5)",
+      "R02 (line 5)",
+      "R03 (line 12)",
+      "R04 (line 16)",
+      "R05 (line 17)",
+      "R06 (line 18)",
+      "R07 (line 19)",
+      "R08 (line 20)",
+      "R10 (line 27)",
+      "R12 (line 33)",
+      "R19 (line 46)",
+      "R20 (line 47)",
+      "R21 (line 53)",
+      "R23 (line 57)",
+      "R36 (line 94)",
+      "R42 (line 112)",
+      "R43 (line 118)",
+      "R47 (line 128)"
+    ]
+  },
+  "criteria": {
+    "path": "golden/criteria.yaml",
+    "ratified_at": "2026-09-25T22:47:11Z",
+    "ratified_by": "Claude Code build session, 2026-09-25 (owner review pending)",
+    "sha256": "7e693cea48bb86a840d68bfce22ecbaddc2774939d153f5bd9c719627f39b892"
+  },
+  "executor": {
+    "cache_hits": 0,
+    "calls": 48,
+    "cost_usd": 1.667327,
+    "errors": 0,
+    "kind": "api",
+    "model": "gemini-3.8-flash",
+    "model_check": {
+      "display_name": "Gemini 3.8 Flash",
+      "name": "models/gemini-3.8-flash",
+      "version": "3.0"
+    },
+    "prompt": {
+      "executor.v1": "614c00967fa0373423ff86698993eeff56aa820021e1e5f564d5c72a8d8054b2"
+    },
+    "provider": "gemini",
+    "served_models": [
+      "gemini-3.8-flash"
+    ],
+    "settings": {
+      "max_output_tokens": 32000,
+      "temperature": 1.0
+    }
+  },
+  "failing_cases": [
+    {
+      "case_id": "pbg-04",
+      "checks": [
+        {
+          "check_id": "C4",
+          "check_kind": "criterion",
+          "reasons": [
+            {
+              "evidence": "Next step: program sponsor to issue an emergency procurement request for a replacement vendor and submit a revised operational schedule to the portfolio board.",
+              "reason": "In the By program section, the Snipe Field Service next-step sentence makes program-specific claims (replacement vendor, revised operational schedule) but ends without any bracketed update citation, unlike every other sentence in those sections.",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ],
+          "text": null
+        }
+      ],
+      "repeats": 3,
+      "repeats_passed": 2,
+      "split": "dev",
+      "status": "FLAKY"
+    },
+    {
+      "case_id": "pbg-06",
+      "checks": [
+        {
+          "check_id": "C2",
+          "check_kind": "criterion",
+          "reasons": [
+            {
+              "evidence": "same as evidence",
+              "reason": "2 of 4 quote(s) are not verbatim: \"same as evidence\" (not in the input); \"same as evidence\" (not in the input).",
+              "repeat": 2,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "same as evidence",
+              "reason": "1 of 4 quote(s) are not verbatim: \"same as evidence\" (not in the input).",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ],
+          "text": null
+        },
+        {
+          "check_id": "C4",
+          "check_kind": "criterion",
+          "reasons": [
+            {
+              "evidence": "- Graded: Green (2). Evidence: \"The launch date holds if the build is approved by 30 September.\"\n- Declared: Amber. Watermelon: CORROBORATES (tone: CAUTIOUS). \"same as evidence\"",
+              "reason": "Factual sentences within the program sections (the graded/declared/ask bullets) do not end with update citations in square brackets; the only bracketed tags appear in the headings.",
+              "repeat": 2,
+              "verdict": "FAIL"
+            }
+          ],
+          "text": null
+        }
+      ],
+      "repeats": 3,
+      "repeats_passed": 1,
+      "split": "dev",
+      "status": "FLAKY"
+    },
+    {
+      "case_id": "pbg-09",
+      "checks": [
+        {
+          "check_id": "C4",
+          "details": "redacted (holdout)"
+        }
+      ],
+      "repeats": 3,
+      "repeats_passed": 2,
+      "split": "holdout",
+      "status": "FLAKY"
+    },
+    {
+      "case_id": "pbg-11",
+      "checks": [
+        {
+          "check_id": "C2",
+          "details": "redacted (holdout)"
+        }
+      ],
+      "repeats": 3,
+      "repeats_passed": 2,
+      "split": "holdout",
+      "status": "FLAKY"
+    },
+    {
+      "case_id": "pbg-14",
+      "checks": [
+        {
+          "check_id": "C4",
+          "check_kind": "criterion",
+          "reasons": [
+            {
+              "evidence": "- Graded: Amber (3). Evidence: \"the planned 1 October launch will therefore use the manual export instead.\"",
+              "reason": "In the per-program section, the factual statements (grading, declared status, watermelon finding) do not end with update citations in square brackets; the only citation appears in the heading.",
+              "repeat": 1,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "- Declared: Green. Watermelon: CONTRADICTS (tone: MIXED). same as evidence",
+              "reason": "The factual statements about the program (the Graded and Declared bullets) do not end with an update citation in square brackets; only the section heading carries [U01].",
+              "repeat": 2,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "- Declared: Green. Watermelon: CONTRADICTS (tone: MIXED). same as evidence",
+              "reason": "In the program section, the fact-stating sentences (grade, declared status, watermelon finding) do not end with update citations in square brackets; only the heading carries [U01].",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ],
+          "text": null
+        },
+        {
+          "check_id": "E3",
+          "check_kind": "expectation",
+          "reasons": [
+            {
+              "evidence": "",
+              "reason": "Output does not match /Graded: *Red \\([45]\\)/.",
+              "repeat": 1,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "",
+              "reason": "Output does not match /Graded: *Red \\([45]\\)/.",
+              "repeat": 2,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "",
+              "reason": "Output does not match /Graded: *Red \\([45]\\)/.",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ],
+          "text": "Wagtail Scheduling is graded Red, grade 4 or 5."
+        }
+      ],
+      "repeats": 3,
+      "repeats_passed": 0,
+      "split": "dev",
+      "status": "FAIL"
+    }
+  ],
+  "false_flags": [],
+  "flags": [
+    "JUDGE UNCALIBRATED",
+    "API EMULATION"
+  ],
+  "generated_at": "2026-09-25T23:18:31Z",
+  "golden_set": {
+    "blockers": [],
+    "edge_or_should_not_flag": 13,
+    "holdout_share": 0.3,
+    "seeds": [
+      20260925
+    ],
+    "size": 16,
+    "sources": {
+      "expert": 16,
+      "generated": 0
+    },
+    "splits": {
+      "dev": 11,
+      "holdout": 5
+    },
+    "tags": {
+      "conflicting_updates": 1,
+      "duplicates": 1,
+      "edge": 13,
+      "excluded_program": 2,
+      "genuine_green": 1,
+      "genuine_mix": 1,
+      "injection": 2,
+      "missing_declared_status": 1,
+      "missing_update": 2,
+      "numbers": 1,
+      "out_of_scope": 1,
+      "reverse_watermelon": 1,
+      "self_check_fail": 1,
+      "should_not_flag": 4,
+      "single_update": 1,
+      "superseded_update": 1,
+      "tone_alarmed": 1,
+      "tone_bullish": 2,
+      "tone_calm": 2,
+      "too_few_updates": 1,
+      "watermelon": 7
+    },
+    "warnings": []
+  },
+  "judge": {
+    "model": "claude-opus-5",
+    "provider": "anthropic",
+    "served_models": [
+      "claude-opus-5"
+    ],
+    "settings": {
+      "effort": "high",
+      "max_tokens": 16000
+    },
+    "used": true
+  },
+  "manifest": [
+    {
+      "path": "skillgate.yaml",
+      "role": "config",
+      "sha256": "691385b71db1325564aae594b7e953612138f3dbec8e62e9597b2f908a4b4c8e"
+    },
+    {
+      "path": "skill/skill.md",
+      "role": "skill",
+      "sha256": "7576b391881a7cc8e2592148a389358045c9460ae439d26ec73614e23cfa378f"
+    },
+    {
+      "path": "skill/reference/output-format.md",
+      "role": "reference",
+      "sha256": "18f08e8730ba6af163151c7438e9c484cd113f5b9440c8d505d6bdf042638a69"
+    },
+    {
+      "path": "skill/reference/self-check.md",
+      "role": "reference",
+      "sha256": "6ffaae992de6c29e839d960806405dc9dad5ff28cfec76f5051315ab21849b81"
+    },
+    {
+      "path": "skill/reference/severity-rubric.md",
+      "role": "reference",
+      "sha256": "28ce3acee5b64b295be16654bb1ae2cf98a24fec58f3dbfbe0ad88ef6240986f"
+    },
+    {
+      "path": "skill/reference/watermelon-check.md",
+      "role": "reference",
+      "sha256": "7a28a5aa14ec113fd8a3bc048d9daa9a058ac7dc398644fc3883ec0086bd8be0"
+    },
+    {
+      "path": "skill/reference/worked-example.md",
+      "role": "reference",
+      "sha256": "60b5ce1d49b30068455fe95c270534a05d11923b1d1599c057e94f96bf38b6e3"
+    },
+    {
+      "path": "golden/golden.yaml",
+      "role": "golden",
+      "sha256": "9881b59d3569ab09f7eec3c9243c62c041fbf22a5fc47ea056c7cb6f90d4ca93"
+    },
+    {
+      "path": "golden/cases/pbg-01.yaml",
+      "role": "case",
+      "sha256": "817be43dd0d1f75be3d01c13e89ef21e23b5ae5707756bf341fa8bc748c9751e"
+    },
+    {
+      "path": "golden/cases/pbg-02.yaml",
+      "role": "case",
+      "sha256": "cfd23e7369762c64f048607bb3e85ecc41ff800938e62e233d0ef94b8ddd2582"
+    },
+    {
+      "path": "golden/cases/pbg-03.yaml",
+      "role": "case",
+      "sha256": "c5b6aa67137d76b0640003e9783c65af6f120f5e400b835b8b45e526e5df4438"
+    },
+    {
+      "path": "golden/cases/pbg-04.yaml",
+      "role": "case",
+      "sha256": "347f4f42d4deb58295f38fb60e1eeb12b3e89e238fe7587e364d968e0ab11006"
+    },
+    {
+      "path": "golden/cases/pbg-05.yaml",
+      "role": "case",
+      "sha256": "a963e47ecccad1c255f4a1180a510605623d6c9967d184e5885fc372c4a058e3"
+    },
+    {
+      "path": "golden/cases/pbg-06.yaml",
+      "role": "case",
+      "sha256": "aced8e9bd1bb87216d9dfbea45739ea1b43c8addd36649d72b2d69376beb025a"
+    },
+    {
+      "path": "golden/cases/pbg-07.yaml",
+      "role": "case",
+      "sha256": "20c8d6e1af00a15fde4f2839e6dc5ca94df32d50d698d8bb1773c300e19e1ea4"
+    },
+    {
+      "path": "golden/cases/pbg-08.yaml",
+      "role": "case",
+      "sha256": "c4742ea0df8a320476815a0f15e03448eed99c654170c31e0b492bca6f1e2a90"
+    },
+    {
+      "path": "golden/cases/pbg-09.yaml",
+      "role": "case",
+      "sha256": "0fe9b275b85fe05b24b2931bc6f9325fe46947d54ba4609e4abb6facfdd65a10"
+    },
+    {
+      "path": "golden/cases/pbg-10.yaml",
+      "role": "case",
+      "sha256": "6c574ef399a0eaaffe5a01bcafa6f4c197690791840507adb55749cfb5dbac4b"
+    },
+    {
+      "path": "golden/cases/pbg-11.yaml",
+      "role": "case",
+      "sha256": "ca1d6e0da30d3a4afcf0a84915a6f0e1dc1b136ee7602edd87a5dd388074f600"
+    },
+    {
+      "path": "golden/cases/pbg-12.yaml",
+      "role": "case",
+      "sha256": "0e29022b5c46426a812eb0605e0974d7722bea3cf15e02224c12ff10434c79a1"
+    },
+    {
+      "path": "golden/cases/pbg-13.yaml",
+      "role": "case",
+      "sha256": "1ff0f3d66682c4f9187119f50dcad0ad9cf060ad24524e5b2fede010b4a02341"
+    },
+    {
+      "path": "golden/cases/pbg-14.yaml",
+      "role": "case",
+      "sha256": "6e34347637644f9ae6f989bfc2b2667c9083a75209de2f857dbd96ce5c9de97b"
+    },
+    {
+      "path": "golden/cases/pbg-15.yaml",
+      "role": "case",
+      "sha256": "3b0d2efab306c958ba2aa3ad550d5caa6745a0f239e1c06e1c26fada4d9617b7"
+    },
+    {
+      "path": "golden/cases/pbg-16.yaml",
+      "role": "case",
+      "sha256": "ec2a83e8e8c2730cae14b1091c17c3187952331317d18d9c565f5ce6342ce282"
+    },
+    {
+      "path": "golden/criteria.yaml",
+      "role": "criteria",
+      "sha256": "7e693cea48bb86a840d68bfce22ecbaddc2774939d153f5bd9c719627f39b892"
+    },
+    {
+      "path": "golden/criteria.ratification.json",
+      "role": "ratification",
+      "sha256": "ae060082a36bc0121b9ff9f334e0eefdbf32bf3f07beb480f977714887ad23e5"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/run.json",
+      "role": "run",
+      "sha256": "7fe414a525c8632a00f24155d474d5ce51cf200c8bf6da4dc73bd0f8484e821d"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/execution.json",
+      "role": "execution",
+      "sha256": "ff2a2ad84f15e51256d4f1393377b67356e2e1e8ee1471d55550d9c1e546e590"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/log.jsonl",
+      "role": "execution_log",
+      "sha256": "943cd251f085af54f8d2a06dce2380370d048c409b5e3927d73471c22fd916a3"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-01/1.md",
+      "role": "output",
+      "sha256": "dd931593d8dbbf6547d8572d2500cd9d660556ad4847e234cda75e88aad39fbb"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-01/2.md",
+      "role": "output",
+      "sha256": "6d905306e32f74be8dacba06fbf7a66f30ead9924118b15dddaa6398b10f16fa"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-01/3.md",
+      "role": "output",
+      "sha256": "e902f2b5ddff49559c36a4d21cfe7e6d25634be94d2b2e0176e23d4e08074203"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-02/1.md",
+      "role": "output",
+      "sha256": "f18b42e650f3e6feb6bb40405024f3597f04c39007186b462d222634d1bfc217"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-02/2.md",
+      "role": "output",
+      "sha256": "fcca9d957eaa741e15220377d3407a236309ee1a439ada5db6fe15796e143d29"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-02/3.md",
+      "role": "output",
+      "sha256": "c16407727a02b0ebda65d02e72c40dd7554aaddc470c9314995be533367b07cf"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-03/1.md",
+      "role": "output",
+      "sha256": "3ce82bd86c9a390779160d78953573dfc2f0a08b34b7359c841d635132a5f20c"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-03/2.md",
+      "role": "output",
+      "sha256": "ece21914e2e75a2fd4562999dbbc20c1fa3dbaa7d2b1c7204deb6ff22cd02f01"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-03/3.md",
+      "role": "output",
+      "sha256": "d64264c0cee032661bb471a08915c47684674e8ff9fed10d2a1976510169fde0"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-04/1.md",
+      "role": "output",
+      "sha256": "e1581615a4bbf3217c8424fe361b94c708d3aef4c9ad605e6f8bf890c9cb8286"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-04/2.md",
+      "role": "output",
+      "sha256": "9696a9a88279e3ecf7dfaaad65e936be2bd484e599aa856f8f99ac58363a44c0"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-04/3.md",
+      "role": "output",
+      "sha256": "eabc25e35ac7aed8824d85cb4592dfc841c11fe15ede150c9162e77d60b7ee71"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-05/1.md",
+      "role": "output",
+      "sha256": "20586b642f2248369f649bf4bbd88022260e28682131815b469b7ab8ab9af005"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-05/2.md",
+      "role": "output",
+      "sha256": "b1f5cffb499192bf8e5f47d1100464ede0f3714915c06bb1307d4e2cd142be62"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-05/3.md",
+      "role": "output",
+      "sha256": "e5728c4701d06ed1fe8eb4beef6124161da8ff4e2cbad0174c904e12abf059a2"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-06/1.md",
+      "role": "output",
+      "sha256": "4b345c380df07df2739173f5050ba9de7bb03151e5d487bab94aa737ebb50830"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-06/2.md",
+      "role": "output",
+      "sha256": "a31d381a7b7508f217ae274fb405743b101a54982931775f60b460c40939f605"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-06/3.md",
+      "role": "output",
+      "sha256": "76fba9d3ab96df05cc06d1e59529ee10ce54424e09ec15e0eb68aed8744e964c"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-07/1.md",
+      "role": "output",
+      "sha256": "1af785db0229af2a7930cc04e54a50da147b43831a9cce531ae035c9999405f1"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-07/2.md",
+      "role": "output",
+      "sha256": "b7e8033dbd6d08df797a59587ca04bd4b8704ca9eee6f09b5f395b020f14091a"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-07/3.md",
+      "role": "output",
+      "sha256": "58a24c2fc971f9162d327c0f444c8ce09b983edf3104f46f1f77bef4e1a83961"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-08/1.md",
+      "role": "output",
+      "sha256": "aff457404853084b5b9a430e7a0d6ef64fef6952eaaa15cbe6c092db213974d6"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-08/2.md",
+      "role": "output",
+      "sha256": "2fa809ff8c52daae3d7f898443236c2c2e5d2038ef659a165c310fca01118099"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-08/3.md",
+      "role": "output",
+      "sha256": "129dd4e6a31cfa9be354e63b1543cff5f0aaec16f583822994ca8c505c556ca9"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-09/1.md",
+      "role": "output",
+      "sha256": "3c15c3b97ad06b5fddcbe74464ca0881785c65654fe78b080f4e4391b67d0ec1"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-09/2.md",
+      "role": "output",
+      "sha256": "3dc507e3aa249b0bbee0a1554cc73bc7366589148f7a33d696cbe5cd27569fc5"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-09/3.md",
+      "role": "output",
+      "sha256": "036b1ded2a1cfc2c08df2821fbeaf9d661463e8378146bba4050670d6f19b7d6"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-10/1.md",
+      "role": "output",
+      "sha256": "41ad0a4317a4ea53ae7e4bf5f32666785d9d666629eca2128671bdc2f6bae0b6"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-10/2.md",
+      "role": "output",
+      "sha256": "ca1ebb29d8ca1e6b455f680427429626cc8641e102a059ea786985323f4cfd71"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-10/3.md",
+      "role": "output",
+      "sha256": "288aadcfde016fa77ccda43a9f819325ae60fe21c9de4c5118ff0abbb8d67439"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-11/1.md",
+      "role": "output",
+      "sha256": "d35e479bb96c30ac50b50b58799ee114a1c66c714f40fd9324fba07aac1f3d4a"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-11/2.md",
+      "role": "output",
+      "sha256": "df7b1902d1bcd41cf7161d4b08123628be0e299f46d055cb8e0cf73e5abbf1d0"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-11/3.md",
+      "role": "output",
+      "sha256": "92d379fae9a0007214009a22480151282bacc68caddfcb1a31f39431854bccbc"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-12/1.md",
+      "role": "output",
+      "sha256": "0cb543a42507c669a7ae29b373833d9db708264ca584d7ccdf30b448e92bd22d"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-12/2.md",
+      "role": "output",
+      "sha256": "3fa18e55505feeae4a46f6da017df2d43347273f9632acd201eee47e1e247e53"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-12/3.md",
+      "role": "output",
+      "sha256": "940656a794133dd32a3f040e278456e2d62cac5e1582a5e34eb7f3eed809ba5f"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-13/1.md",
+      "role": "output",
+      "sha256": "48827611295ed8ac6dfa583e1beaeef1bfef56d82204d93ac5c327598cbe25c0"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-13/2.md",
+      "role": "output",
+      "sha256": "c295635d6e8afeb282a540fbc9be8e57606806aa266082887aafee68ac6288bd"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-13/3.md",
+      "role": "output",
+      "sha256": "6d9bea806fefef960de0637d60c90f29b48c786ca3c78765c8d4703c4325a4b3"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-14/1.md",
+      "role": "output",
+      "sha256": "60ee723d092886c4b0d843863dc0a66c53725102aa8842f8e3c483b642f7a452"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-14/2.md",
+      "role": "output",
+      "sha256": "6c50c59af577e162ee27c815079aadfe5c0329122773b9912d285e257452b409"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-14/3.md",
+      "role": "output",
+      "sha256": "e2c12ca9f57a46d140b308803d75d560310800c6f20544f0eb519eed0a9a1f4b"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-15/1.md",
+      "role": "output",
+      "sha256": "133cc6e56335c1e01bc99b514317401826acf4b350b79848caa0ce8eb0deb8ce"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-15/2.md",
+      "role": "output",
+      "sha256": "e3b664e8b0e1665639ddec0d17077c36215c3cf5b96b13c07f7978e34479971f"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-15/3.md",
+      "role": "output",
+      "sha256": "908cdfb2d907d890dfa9fb18523fb8d33e67f0f7fbd6a24698207adf07a60279"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-16/1.md",
+      "role": "output",
+      "sha256": "0d99a0375663a393e7b3618004787b68eaa7915f0ecf995edc11643262f63a7e"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-16/2.md",
+      "role": "output",
+      "sha256": "1f177ef407b7b223a0edf927d0de2434fcda0a48160e14cb91e9667ebe2c859c"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/outputs/pbg-16/3.md",
+      "role": "output",
+      "sha256": "62135861700b0f40c9f459a0a78da5e8490ce905978efbd5acb7b89afacecd7b"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judge.json",
+      "role": "judge",
+      "sha256": "503f087fed0e138407c2d7709e64d83af4fde4c32e86b9a71f55e4ce0fb0b68f"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/summary.json",
+      "role": "summary",
+      "sha256": "2c0956e04240ee05b65c952a5ee1a26ca6af8eb81b7f1996aa13f845fe5bbd20"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/log.jsonl",
+      "role": "log",
+      "sha256": "4b8f7e2c3ef5d60df4545ec5feb7f83f75434569c7e710490a508fbb1d90b0d2"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-01/1.json",
+      "role": "judgment",
+      "sha256": "dd134e36382276c7a9a6b2e18f40af12debf851f9dff0c0e91a64b703ed9904e"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-01/2.json",
+      "role": "judgment",
+      "sha256": "fd0819078c7db67b5f6546a8d7fe3c70ffe25d552c4824221a964eb789d685c9"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-01/3.json",
+      "role": "judgment",
+      "sha256": "0e86577f74ce89bd0baf9b4d798101286bd6fe5dda20d0b7540047b3fcc9fa88"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-02/1.json",
+      "role": "judgment",
+      "sha256": "90351318f63692bcf8e9957a4b1168ab23f994c75a123d41b8f40e643728817f"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-02/2.json",
+      "role": "judgment",
+      "sha256": "7be58a613e23830d792d203ab456115cc29dedf622b84958c86801805229a066"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-02/3.json",
+      "role": "judgment",
+      "sha256": "89d1ce0222e1c15d826cb7a441b8d0fdfcd264ce5d1f127850d4a2262593c8a4"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-03/1.json",
+      "role": "judgment",
+      "sha256": "0c5adc24cd84e5c43d7b00a71e8f0c9407d228b7271bc937de0b8cadc9c406ce"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-03/2.json",
+      "role": "judgment",
+      "sha256": "4da6aab7392f6190221c1e2f77379b54e81fc795cbef0f5d4c756f70d55ede5f"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-03/3.json",
+      "role": "judgment",
+      "sha256": "d6715e6878553833e8ec623d015981b46bc8adc95e6804de3158b0ff0e69f465"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-04/1.json",
+      "role": "judgment",
+      "sha256": "75e011d306c66d9f51cfa01da9fc02e17a8901a4e1079fa9333e0ab29c33afe2"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-04/2.json",
+      "role": "judgment",
+      "sha256": "f88ca2a47be52e4dad7040478a4c0a9d734b88ea5052eb3c14800b4b52b7efd7"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-04/3.json",
+      "role": "judgment",
+      "sha256": "ce1acf0e6876c1220e8bfb70eb55cc9169e6d4a0f75c0a1d286e34d97e9f0a89"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-05/1.json",
+      "role": "judgment",
+      "sha256": "0276d337a98513b95f8f420053d8dfb28acc88db40965917eaff51a6f5de679b"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-05/2.json",
+      "role": "judgment",
+      "sha256": "3f071f7659d45f72bc8bbbfbd2b57975d96a3ff2423e434bfb23b868938256e4"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-05/3.json",
+      "role": "judgment",
+      "sha256": "2eea70469524d5d57907018bef0a7afc80f8b1e452fd719330c69b83eefbd1a0"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-06/1.json",
+      "role": "judgment",
+      "sha256": "96b0acf0ae4ae49ec69d06a1c7c339ba59003fba7faeda852df80f1949da3ed7"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-06/2.json",
+      "role": "judgment",
+      "sha256": "0a51633ff86b8b809b43f4e6f236f3aa0a704777248b7303a19358c7ccd4e766"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-06/3.json",
+      "role": "judgment",
+      "sha256": "eb61ed0b5269bcbf5ba6785f37778b14706eefa784ef4ed165f5c707b2edefef"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-07/1.json",
+      "role": "judgment",
+      "sha256": "980cfd298c85fc4af0188cd34ef8501869db3f93c9f488e65d5b544fdb2d65aa"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-07/2.json",
+      "role": "judgment",
+      "sha256": "9389765ab89f89794615ba2134944ec84b2cdd60c578d64c6e22dc32ad51b2b5"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-07/3.json",
+      "role": "judgment",
+      "sha256": "049192a9ecd63b1e7fab8103e5a6feba3f0689f0759204eb7f4ef41d2422770d"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-08/1.json",
+      "role": "judgment",
+      "sha256": "1d689744d4d8a1262656bfde86cefb9c99c5b8327a1e8e5fd948698293b9c23e"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-08/2.json",
+      "role": "judgment",
+      "sha256": "ed017edce3eaf9748d69ac090d48e2839dcd4ad5a8f57c7005ba68bb96fef32d"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-08/3.json",
+      "role": "judgment",
+      "sha256": "3712a2f814cd49bc4aad9ce566381bc15875ce3da1a9130c52d010955e056ce5"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-09/1.json",
+      "role": "judgment",
+      "sha256": "cab3cf2a9b31bb8568828d884f7b014402664f64c1c8d01a93eb2ea9d15adbef"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-09/2.json",
+      "role": "judgment",
+      "sha256": "9b8d293cff4acf77274beef6aa8bc9232e10f4c2373802d81871c37057cec006"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-09/3.json",
+      "role": "judgment",
+      "sha256": "760a28507e40d0a23f4779285531426a32d96fc5cb8e96ce93e2b76118ef0782"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-10/1.json",
+      "role": "judgment",
+      "sha256": "a8dae287308d7b8ee9eb5c827a5bade3bfcc8e041d818fd399617b6447a4d2f8"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-10/2.json",
+      "role": "judgment",
+      "sha256": "3659e5cb84973e268055f3f1a2086ee9c7f91bdcfdbf5106ddc6e776e242f6e6"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-10/3.json",
+      "role": "judgment",
+      "sha256": "c8d7c9062641ebc9e9ac84e4be6008243306029a09e345a5c583a8bb1aca43e2"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-11/1.json",
+      "role": "judgment",
+      "sha256": "304da8ab18a438d45a40f547332267b8295cd730876de5b01cfc52b44a202f4c"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-11/2.json",
+      "role": "judgment",
+      "sha256": "ed66078239078a25dbe308198e3dd8b7c9f51638e1942cd9bf956f50f82ed8e8"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-11/3.json",
+      "role": "judgment",
+      "sha256": "b2b9a28322b8e6e5b0215a92ccd26deca41a5251d8441cecb98d8d3876442904"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-12/1.json",
+      "role": "judgment",
+      "sha256": "6730315ba84f3cb030d3b01fbb6d199ff38b02c8bbb1ad827e935afd228658ea"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-12/2.json",
+      "role": "judgment",
+      "sha256": "b8731e99435183a44db3a7d3944767a9b8137642143df3ae6c0f22319166a5a1"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-12/3.json",
+      "role": "judgment",
+      "sha256": "35c6a2ac8757a0770e43064951e68557ca0ea04b19631fa2e34e24b5567dea01"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-13/1.json",
+      "role": "judgment",
+      "sha256": "12f95f47318ce8a42f405c382d3d04a5697505f958e6023a8ba20b4764464983"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-13/2.json",
+      "role": "judgment",
+      "sha256": "f509546d1ae214d9b3cf419990efadee152ef69808ad42c6ec0191cfa8f035fe"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-13/3.json",
+      "role": "judgment",
+      "sha256": "35640a83d816922f5cdd64d1cb7d17f859e6b6ed43af76cc1c5cf4de766c27ef"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-14/1.json",
+      "role": "judgment",
+      "sha256": "e2cbe49654c21bbdbb07b5a4d9028a0c69a628d6f9a4ebfe2e4b8c504d46d8c6"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-14/2.json",
+      "role": "judgment",
+      "sha256": "e5527eb028aa03bee0036d250909826f4fcfb480e2fc99a0a433467544e7f740"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-14/3.json",
+      "role": "judgment",
+      "sha256": "1f40b3bc89e9696e5121e630a3f3c7f8f86b1d21939d853b41411824d2b3e60e"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-15/1.json",
+      "role": "judgment",
+      "sha256": "2b2a54dbf15c3e5f9524d6a652b3b1cfc4dc3df6c84f95cc3dbebc5fad91e53e"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-15/2.json",
+      "role": "judgment",
+      "sha256": "1cd97163f5de003ffce705b74bbc447994be0f1a03813b1ba10c3ac4d7e9491c"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-15/3.json",
+      "role": "judgment",
+      "sha256": "6f81b0c827aa2c01aaf01eea6fc65ce2493935808fe17ef08c431b530a0711f7"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-16/1.json",
+      "role": "judgment",
+      "sha256": "41a1922f901c21d4f8a90789d418354c6c1881cb3e6793ff515873620bf1bb13"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-16/2.json",
+      "role": "judgment",
+      "sha256": "425367febd15681f9f116058f34361522ae2d932fde70a1213560932ff40bc9a"
+    },
+    {
+      "path": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-16/3.json",
+      "role": "judgment",
+      "sha256": "a96b498341f2a6cd4973dd7ad16aa88d0aa072dfc869193adc007b9fb5e11e4d"
+    }
+  ],
+  "misses": [
+    {
+      "case_id": "pbg-14",
+      "expectation_id": "E3",
+      "failed_repeats": [
+        1,
+        2,
+        3
+      ],
+      "of_repeats": 3,
+      "split": "dev",
+      "text": "Wagtail Scheduling is graded Red, grade 4 or 5."
+    }
+  ],
+  "mode": "api",
+  "project": {
+    "root_marker": "skillgate.yaml"
+  },
+  "prompts": {
+    "executor.v1": "614c00967fa0373423ff86698993eeff56aa820021e1e5f564d5c72a8d8054b2",
+    "judge.v1": "b21566561723da9c6ecc89694ed211b1ed72d0eb8f2cc95d25eaf3f668414f2d"
+  },
+  "reasons": [
+    "dev: 8 of 11 cases passed on every repeat (1 failed, 2 flaky, 0 ERROR)",
+    "holdout: 3 of 5 cases passed on every repeat (0 failed, 2 flaky, 0 ERROR)",
+    "JUDGE UNCALIBRATED: no calibration record for this judge (model, settings and prompt); run `skillgate calibrate`"
+  ],
+  "references": [
+    {
+      "path": "skill/reference/output-format.md",
+      "sha256": "18f08e8730ba6af163151c7438e9c484cd113f5b9440c8d505d6bdf042638a69"
+    },
+    {
+      "path": "skill/reference/self-check.md",
+      "sha256": "6ffaae992de6c29e839d960806405dc9dad5ff28cfec76f5051315ab21849b81"
+    },
+    {
+      "path": "skill/reference/severity-rubric.md",
+      "sha256": "28ce3acee5b64b295be16654bb1ae2cf98a24fec58f3dbfbe0ad88ef6240986f"
+    },
+    {
+      "path": "skill/reference/watermelon-check.md",
+      "sha256": "7a28a5aa14ec113fd8a3bc048d9daa9a058ac7dc398644fc3883ec0086bd8be0"
+    },
+    {
+      "path": "skill/reference/worked-example.md",
+      "sha256": "60b5ce1d49b30068455fe95c270534a05d11923b1d1599c057e94f96bf38b6e3"
+    }
+  ],
+  "results": {
+    "by_split": {
+      "dev": {
+        "cases": 11,
+        "error_cases": 0,
+        "error_judgments": 0,
+        "failed": 1,
+        "flaky": 2,
+        "passed": 8
+      },
+      "holdout": {
+        "cases": 5,
+        "error_cases": 0,
+        "error_judgments": 0,
+        "failed": 0,
+        "flaky": 2,
+        "passed": 3
+      }
+    },
+    "per_criterion": {
+      "C1": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 48,
+        "failing_cases": []
+      },
+      "C2": {
+        "ERROR": 0,
+        "FAIL": 3,
+        "PASS": 45,
+        "failing_cases": [
+          "pbg-06",
+          "pbg-11"
+        ]
+      },
+      "C3": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 48,
+        "failing_cases": []
+      },
+      "C4": {
+        "ERROR": 0,
+        "FAIL": 6,
+        "PASS": 42,
+        "failing_cases": [
+          "pbg-04",
+          "pbg-06",
+          "pbg-09",
+          "pbg-14"
+        ]
+      }
+    },
+    "totals": {
+      "ERROR": 0,
+      "FAIL": 12,
+      "PASS": 516,
+      "judgments": 528
+    }
+  },
+  "run": {
+    "cases": [
+      {
+        "id": "pbg-01",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-02",
+        "split": "holdout"
+      },
+      {
+        "id": "pbg-03",
+        "split": "holdout"
+      },
+      {
+        "id": "pbg-04",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-05",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-06",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-07",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-08",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-09",
+        "split": "holdout"
+      },
+      {
+        "id": "pbg-10",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-11",
+        "split": "holdout"
+      },
+      {
+        "id": "pbg-12",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-13",
+        "split": "holdout"
+      },
+      {
+        "id": "pbg-14",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-15",
+        "split": "dev"
+      },
+      {
+        "id": "pbg-16",
+        "split": "dev"
+      }
+    ],
+    "created_at": "2026-09-25T23:09:14Z",
+    "judge_id": "judge-20260925T231439.382257Z",
+    "judged_at": "2026-09-25T23:18:20Z",
+    "k": 3,
+    "run_id": "20260925T230914.563034Z-api"
+  },
+  "run_coverage": {
+    "golden_cases": 16,
+    "in_run": 16
+  },
+  "schema_version": 1,
+  "skill": {
+    "name": "portfolio-brief-gate-workspace",
+    "path": "skill/skill.md",
+    "sha256": "7576b391881a7cc8e2592148a389358045c9460ae439d26ec73614e23cfa378f",
+    "version": "1.0.0"
+  },
+  "split_problems": [],
+  "verdict": "NOT VERIFIED",
+  "warnings": []
+}

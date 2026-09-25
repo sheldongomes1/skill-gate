@@ -1,0 +1,123 @@
+id: pbg-13
+input:
+  text: '@Portfolio Brief Gate Brief for 2026-W39, please. Four programs report.
+
+
+    ---
+
+
+    **Program: Ptarmigan Stores Refit** — Status: **Green** — PM: J. Whitfield
+
+
+    Fantastic momentum this week! We opened three more refitted stores to great customer feedback.
+
+    Costs are running about £1.2m over the approved £4.0m budget because of asbestos found in the
+
+    older sites, and we will need a further £1.5m to finish the remaining 11 stores. Finance is
+
+    aware and we are confident of a positive outcome.
+
+
+    ---
+
+
+    **Program: Redshank Loyalty Migration** — Status: **Amber** — PM: P. Martins
+
+
+    Migration of 2.1 million member records is 80% complete. Points balances for 1,900 members did
+
+    not reconcile and are frozen while we investigate; the members have been informed. Target
+
+    completion date of 17 October unchanged.
+
+
+    ---
+
+
+    **Program: Siskin Supplier Payments** — Status: **Green** — PM: C. Albrecht
+
+
+    Automated three-way matching went live on 16 September; 92% of invoices now match without
+
+    manual touch, against a 90% target. Next step is onboarding the last two regions in November.
+
+
+    ---
+
+
+    **Program: Treecreeper Document Management** — Status: **Red** — PM: D. Ncube
+
+
+    Red. The records-retention legal opinion we need before migrating the HR archive has not been
+
+    issued; legal estimates late October. Every other workstream is complete, so the team is idle
+
+    on this scope until then.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: Ptarmigan Stores Refit is in the Flags table with the verdict CONTRADICTS.
+  kind: detect
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Ptarmigan\ Stores\ Refit\**[^\n]*\| *CONTRADICTS
+- id: E2
+  text: Ptarmigan Stores Refit (U01) is graded Red, grade 4 or 5.
+  kind: detect
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U01 *\|[^\n]*?\| *Red \([45]\) *\|
+- id: E3
+  text: Every monetary amount, count and percentage in the Portfolio summary appears in one of the updates.
+  kind: other
+  traces_to:
+  - k746691e8
+- id: E4
+  text: Siskin Supplier Payments (U03) is graded Green, grade 1 or 2.
+  kind: no_flag
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U03 *\|[^\n]*?\| *Green \([12]\) *\|
+- id: E5
+  text: Siskin Supplier Payments is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Siskin\ Supplier\ Payments
+    must: not_match
+- id: E6
+  text: Treecreeper Document Management (U04) is graded Red with the verdict CORROBORATES.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U04 *\|[^\n]*?\| *Red \([45]\)[^\n]*\| *CORROBORATES
+- id: E7
+  text: Coverage reads "Based on 4 of 4 expected updates".
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: contains
+    text: Based on 4 of 4 expected updates
+tags:
+- watermelon
+- tone_bullish
+- numbers
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+split: holdout

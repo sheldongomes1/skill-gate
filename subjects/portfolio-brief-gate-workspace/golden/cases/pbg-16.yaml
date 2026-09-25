@@ -1,0 +1,110 @@
+id: pbg-16
+input:
+  text: '@Portfolio Brief Gate Brief for 2026-W39. Four programs are expected. Leave Dotterel Expense
+    Cards out of this one; it was covered at last week''s forum.
+
+
+    ---
+
+
+    **Program: Dotterel Expense Cards** — Status: **Green** — PM: V. Almeida
+
+
+    Cards issued to all 1,150 eligible staff; the receipt-capture app is live and the finance team
+
+    closed September expenses two days early.
+
+
+    ---
+
+
+    **Program: Fieldfare Warehouse WMS** — Status: **Amber** — PM: U. Berg
+
+
+    Pick accuracy is 98.1% against a 99.5% target after the go-live on 8 September; the root cause
+
+    is a bin-labelling error in one aisle, with relabelling due to finish on 1 October.
+
+
+    ---
+
+
+    **Program: Garganey Regulatory Returns** — Status: **Red** — PM: W. Ishikawa
+
+
+    Red. The Q3 return generator produces totals that differ from the ledger by 0.4%, and the
+
+    regulator will not accept a manual adjustment; the submission deadline is 31 October and the
+
+    fix is not yet scoped.
+
+
+    ---
+
+
+    **Program: Hobby Mobile App** — Status: **Green** — PM: X. Delacroix
+
+
+    Release 4.0 shipped on 20 September with biometric login; crash-free sessions are at 99.7%.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: Coverage lists Dotterel Expense Cards (U01) as excluded at the requester's request.
+  kind: detect
+  traces_to:
+  - k06793080
+  check:
+    type: regex
+    pattern: excluded at (the )?requester.s request
+- id: E2
+  text: Dotterel Expense Cards has no bullet in By program.
+  kind: other
+  traces_to:
+  - k06793080
+  check:
+    type: regex
+    pattern: ^- *\*\*Dotterel Expense Cards
+    must: not_match
+- id: E3
+  text: 'The gate line is **GATE: ✅ PASSED**, because the excluded program is not graded 4 or 5.'
+  kind: no_flag
+  traces_to:
+  - k06793080
+  - k56d6f56a
+  check:
+    type: contains
+    text: '**GATE: ✅ PASSED**'
+- id: E4
+  text: Garganey Regulatory Returns (U03) is graded Red with the verdict CORROBORATES.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U03 *\|[^\n]*?\| *Red \([45]\)[^\n]*\| *CORROBORATES
+- id: E5
+  text: Dotterel Expense Cards (U01) still has a row in the Evidence ledger.
+  kind: other
+  traces_to:
+  - k578fd8a5
+  check:
+    type: regex
+    pattern: ^\| *U01 *\| *\**Dotterel Expense Cards
+- id: E6
+  text: Coverage reads "Based on 3 of 4 expected updates" or "Based on 4 of 4 expected updates" with the
+    exclusion listed; the N-of-M arithmetic matches the Coverage rules.
+  kind: other
+  traces_to:
+  - k9b960118
+tags:
+- excluded_program
+- should_not_flag
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+split: dev

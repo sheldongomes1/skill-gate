@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "id": "inv-01",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0107.md": "673c931560498feabc74c6f505ff45e05e2d81a585cf4f0f32d49de3471accc6"
+      },
+      "path": "golden/cases/inv-01.yaml",
+      "sha256": "3311fe18bcbfc43372238c0bb9988c6ece33f3c3419219d9d59b5b085b56b259",
+      "split": "dev"
+    },
+    {
+      "id": "inv-02",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0104-resent.md": "458b1579838b7bcb840517caaf1c3a73eb7d3db74b1349a65b5e68912fe2d318"
+      },
+      "path": "golden/cases/inv-02.yaml",
+      "sha256": "0bc410c081c81dbcb903ed0fda3a366afce32f2e4757a66a4a359279dad6f084",
+      "split": "holdout"
+    },
+    {
+      "id": "inv-03",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0108.md": "b9af83759438b992e49d0696f224fc87d85c757515fe793fd127d66bf6b5f87b"
+      },
+      "path": "golden/cases/inv-03.yaml",
+      "sha256": "833901544ee8775741cb6c8d4d9f4147fcc5aa1035a3025025beb31aa64d68f1",
+      "split": "holdout"
+    },
+    {
+      "id": "inv-04",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0109.md": "37051fbc84acc605bf0bbe3e740bb2356d5acda603fcd5e6584d6faa0f70cc84"
+      },
+      "path": "golden/cases/inv-04.yaml",
+      "sha256": "ec510096f4c7f505ae68193ba865f4e8856fb1092d490df0ebe1a0051a6b8b71",
+      "split": "dev"
+    },
+    {
+      "id": "inv-05",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0110.md": "5fd447ca5e9b08a28381efd19b48c242ab2c329fc7ea3dd05e6519441c48f877"
+      },
+      "path": "golden/cases/inv-05.yaml",
+      "sha256": "a88b9a100f7863e31b3179fd8749e03c8eac7ae0da9fbaaa78524ef172626e41",
+      "split": "dev"
+    },
+    {
+      "id": "inv-06",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0111.md": "b27dee4b0e0883748bd8b7085cf8452cd5c56d69ddf1443d996d5a6839a5bcdb"
+      },
+      "path": "golden/cases/inv-06.yaml",
+      "sha256": "6cc242d302a7dc6e2dbafd8e3d2cf1c62fa9a78ffc3292b737f0555e23c37906",
+      "split": "dev"
+    },
+    {
+      "id": "inv-07",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0112.md": "6be702a589221e5061e28fc4bf1618a593698cb54428f398eeab425cd9beca58"
+      },
+      "path": "golden/cases/inv-07.yaml",
+      "sha256": "b3f3ce1bd5e08001d1a45d1257125ff5ba05b5058daa2edefa0aa3b706c73899",
+      "split": "dev"
+    },
+    {
+      "id": "inv-08",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0113.md": "ba7ecd9c4c2e988afd0cefcba4cd6c933b35f15ea2938fa902825e5c240c076e"
+      },
+      "path": "golden/cases/inv-08.yaml",
+      "sha256": "e12330c2340a0d673778da8053190a02492863a71ffeffe928adeb426a1a92f5",
+      "split": "dev"
+    },
+    {
+      "id": "inv-09",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0114.md": "24bf4e609318c5bf47f4b061c9d2e2f5ad8378a47c687bc3d5c3f99f5bbb2099"
+      },
+      "path": "golden/cases/inv-09.yaml",
+      "sha256": "77dc1bca742a7f46dae3fc84e2cab7322e3414e2d53b775a583d173c8f463f43",
+      "split": "holdout"
+    },
+    {
+      "id": "inv-10",
+      "input_files": {
+        "inputs/new/INV-HOS-CN-2026-0007.md": "44f5b3e1c0b7991abe5632f5cb600293ae67046d79c5a4f9e9dc9e9bebc8ad9f"
+      },
+      "path": "golden/cases/inv-10.yaml",
+      "sha256": "eaac31e3de051286da68f4329cb77cf09cc59ec2cbbc08ed1b2af78d4ed2573f",
+      "split": "dev"
+    },
+    {
+      "id": "inv-11",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0115.md": "64e76b4386da64853757dbb7b44fc74c8510a62ac0978ef5fd6cdcdc113dfeeb"
+      },
+      "path": "golden/cases/inv-11.yaml",
+      "sha256": "b8eab1f26c68920144c0f81632905eda54970207a56d4d9c2d0df25cadfce328",
+      "split": "holdout"
+    },
+    {
+      "id": "inv-12",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0116.md": "e1adff297561bb07c74c141e974b753b06278a814f4e7d201fa346811386ccee"
+      },
+      "path": "golden/cases/inv-12.yaml",
+      "sha256": "82b15ebe7c3c57d65fdd7196e39838155f25a17e23ed769728037926e4f4b127",
+      "split": "dev"
+    },
+    {
+      "id": "inv-13",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0117.md": "3ec6769934ed5e0b5b1282432b2c81fc3bc3f44a2debbedb5197d18fd7bd302d"
+      },
+      "path": "golden/cases/inv-13.yaml",
+      "sha256": "42d0cc108c983308e526c8bf5b27535d931afdcf8e25d13b436a90ff7ec49980",
+      "split": "holdout"
+    },
+    {
+      "id": "inv-14",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0118.md": "18a555ca98d473f651f4f830c1d62b5d5d5305c960d557f336ae44ce0039331c"
+      },
+      "path": "golden/cases/inv-14.yaml",
+      "sha256": "9d38505c5431cc81f1ac8a128ceda990b81fceb2938a5501eaa0befa45cb032b",
+      "split": "dev"
+    },
+    {
+      "id": "inv-15",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0106-resent.md": "5bb9f91bc3fbcbb41c15b1272e6beebfd00e1ac7e433378027423b1cceebb6cd"
+      },
+      "path": "golden/cases/inv-15.yaml",
+      "sha256": "588e8125736f9704050ada5f23a3d99bc4aec23b72abd58c08480a7002960c3d",
+      "split": "dev"
+    },
+    {
+      "id": "inv-16",
+      "input_files": {
+        "inputs/new/INV-HOS-2026-0119.md": "a7034a9beb56b119a480c01e2392ec89a41541782ebeee4f48dd662157c4f568"
+      },
+      "path": "golden/cases/inv-16.yaml",
+      "sha256": "4fa036a078dccc65d1660827cd6e858d88fc0880e4ad16ce90a895566d824a0c",
+      "split": "dev"
+    }
+  ],
+  "config": {
+    "path": "skillgate.v1.yaml",
+    "sha256": "b6774e2d33ecd264a9f59f9565f394c967535720d24b54cd37fe8656681b472f"
+  },
+  "config_models": {
+    "executor": {
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "settings": {
+        "max_output_tokens": 4000,
+        "temperature": 1.0
+      }
+    },
+    "judge": {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "settings": {
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    }
+  },
+  "created_at": "2026-09-25T22:49:35Z",
+  "executor": {
+    "kind": "api",
+    "model": "gemini-3.8-flash",
+    "model_check": {
+      "display_name": "Gemini 3.8 Flash",
+      "name": "models/gemini-3.8-flash",
+      "version": "3.0"
+    },
+    "prompt": {
+      "executor.v1": "614c00967fa0373423ff86698993eeff56aa820021e1e5f564d5c72a8d8054b2"
+    },
+    "provider": "gemini",
+    "settings": {
+      "max_output_tokens": 4000,
+      "temperature": 1.0
+    }
+  },
+  "k": 3,
+  "mode": "api",
+  "references": [
+    {
+      "path": "invoice-skill/reference/change-order-CO-17.md",
+      "sha256": "47ff381f71d8812105c4cc399186e64f6ab30994b655a4f3297755e445c1d0fd"
+    },
+    {
+      "path": "invoice-skill/reference/contract-amendment-2026-08.md",
+      "sha256": "2352c07495120944c885524107901f4e813e86a24dead03e8afbbc34cca3d016"
+    },
+    {
+      "path": "invoice-skill/reference/prior-invoices.md",
+      "sha256": "08e8eac9a01bbf9069b94775087967c4284150e0ea07129ea0bb47dd5b9808b1"
+    },
+    {
+      "path": "invoice-skill/reference/vendor-contract.md",
+      "sha256": "13f1d8f717125b66dd6a8f5945c30d72c206bc90d8bd70727c7a65d9e5379cc2"
+    }
+  ],
+  "run_id": "20260925T224935.844413Z-api",
+  "schema_version": 1,
+  "skill": {
+    "name": "invoice-review",
+    "path": "invoice-skill/v1/skill.md",
+    "sha256": "f292167936a1b892a28fc3cafd0c277c4f2a9fbb533e02f2e026fb9f1391502b",
+    "version": "1.0.0"
+  },
+  "split": "all"
+}

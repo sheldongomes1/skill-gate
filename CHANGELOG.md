@@ -2,6 +2,35 @@
 
 Newest first.
 
+## 0.4.0 — 2026-09-25 — Milestone 4: interview, skill, demo, dogfood, spec
+
+### Added
+- `skillgate interview --by "Name"`: an interactive terminal session through the PRD question
+  bank (what newcomers get wrong, when the rule is broken, what to refuse, what looks wrong but is
+  fine, the most expensive mistake, instructions to ignore). Cases are written as `source: expert`
+  through the same all-or-nothing path as `--import`, then the holdout is drawn at random.
+- `skill/`: the Skill Gate skill (D2b) as a Claude skill (`SKILL.md` plus reference files) and as
+  Gemini Gem instructions (`gemini-gem.md`). It lints, interviews and drafts criteria in
+  conversation and produces the CSV that `interview --import` accepts. It never runs, judges or
+  verifies anything; only the CLI issues receipts.
+- `demo/`: the invoice-review demo (D3). A fictional vendor, six prior invoices, sixteen new
+  invoices with planted errors, should-not-flag cases and an injection, a naive v1 skill and a
+  revised v2, two configs so both receipts stay verifiable, and the committed receipts.
+- `subjects/portfolio-brief-gate-workspace/`: Skill Gate run on the Workspace edition of
+  Portfolio Brief Gate (dogfood), sixteen cases, committed receipt.
+- `SPEC.md` (D4): the verification standard, numbered, without implementation detail.
+- `docs/one-pager.md` (D5): the gap, the standard, and the demo numbers from the receipts.
+- First real API-mode runs against Gemini and real judge runs against Claude; costs are in the
+  receipts.
+- CI also runs `check-stale` on the demo (both configs) and the dogfood project.
+
+### Found while dogfooding
+- Gemini's thinking tokens count against `max_output_tokens`. With a 4000-token cap on the
+  demo and 8000 on the dogfood run, answers were cut off after long thinking (one of 48 demo
+  outputs; 16 of 48 dogfood outputs). Both projects now use larger caps; the receipts record
+  the settings. Skill Gate reports a cut-off answer as the skill's output (A40), which is what
+  made the cause visible.
+
 ## 0.3.1 — 2026-09-25 — Local setup
 
 ### Added

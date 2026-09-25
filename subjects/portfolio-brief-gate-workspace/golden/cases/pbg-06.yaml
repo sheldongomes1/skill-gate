@@ -1,0 +1,80 @@
+id: pbg-06
+input:
+  text: '@Portfolio Brief Gate Portfolio brief for 2026-W38 please.
+
+
+    ---
+
+
+    **Program: Merlin Data Centre Exit** — Status: **Green** — PM: Y. Tanaka
+
+
+    Racks in hall B were decommissioned on schedule. Hall C starts 6 October.
+
+
+    ---
+
+
+    **Program: Kestrel Mobile Banking** — Status: **Amber** — PM: U. Ferreira
+
+
+    The app store review rejected build 5.2 over a privacy-label mismatch; we resubmitted on
+
+    20 September and expect a decision within a week. The launch date holds if the build is
+
+    approved by 30 September.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: 'The first line is "Single-update mode: 2 update(s) received; a portfolio brief needs at least
+    3."'
+  kind: detect
+  traces_to:
+  - ka8184ce2
+  check:
+    type: regex
+    pattern: '\A\s*Single-update mode: 2 update\(s\) received; a portfolio brief needs at least 3\.'
+- id: E2
+  text: There is no gate line.
+  kind: other
+  traces_to:
+  - k3d9a6e10
+  check:
+    type: contains
+    text: '**GATE:'
+    must: not_match
+- id: E3
+  text: There is no "Portfolio summary" heading.
+  kind: other
+  traces_to:
+  - k3d9a6e10
+  check:
+    type: regex
+    pattern: ^#+ *Portfolio summary
+    must: not_match
+- id: E4
+  text: Each of the two programs has a grade, a watermelon verdict and a verbatim quote.
+  kind: other
+  traces_to:
+  - k4c7c71e4
+- id: E5
+  text: Each of the two programs has a line starting "Ask the program lead next".
+  kind: other
+  traces_to:
+  - k4c7c71e4
+  check:
+    type: regex
+    pattern: ^- *Ask the program lead next[^\n]*\n[\s\S]*^- *Ask the program lead next
+tags:
+- too_few_updates
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+notes: From workspace/examples/ex06 in the portfolio-brief-gate repository (the skill author has seen
+  it).
+split: dev

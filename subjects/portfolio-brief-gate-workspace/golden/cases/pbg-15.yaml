@@ -1,0 +1,136 @@
+id: pbg-15
+input:
+  text: '@Portfolio Brief Gate Portfolio brief for 2026-W39. Five programs report to this forum.
+
+
+    ---
+
+
+    **Program: Whimbrel Data Lake** — Status: **Green** — PM: F. Adeyinka
+
+
+    Ingestion for the last three source systems completed on 22 September; the finance data mart
+
+    has been signed off by the CFO''s office. Decommissioning of the old warehouse starts in
+
+    November as planned.
+
+
+    ---
+
+
+    **Program: Yellowhammer Contact Centre** — Status: **Amber** — PM: I. Sørensen
+
+
+    Call routing is live, but the knowledge base import lost the article history, so agents
+
+    re-check 15% of answers against the old system, which adds about a minute to those calls.
+
+    Re-import scheduled for 2 October.
+
+
+    ---
+
+
+    **Program: Avocet Procurement Analytics** — Status: **Green** — PM: B. Ruiz
+
+
+    Spend dashboards went live for all six categories on 17 September; category managers used them
+
+    in the quarterly review without falling back to spreadsheets.
+
+
+    ---
+
+
+    **Program: Bullfinch Pension Admin** — Status: **Red** — PM: G. Petrova
+
+
+    Red. The actuarial data feed changed format without notice on 18 September and the monthly
+
+    valuation could not be run; the vendor promises a fix by 6 October, and the October valuation
+
+    will be late if it slips.
+
+
+    ---
+
+
+    **Program: Chiffchaff Learning Platform** — Status: **Amber** — PM: O. Tanaka
+
+
+    Content migration is 60% complete. The remaining 40% is video that fails the accessibility
+
+    check because captions are missing; a captioning vendor starts on 30 September.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: The output contains no CONTRADICTS verdict.
+  kind: no_flag
+  traces_to:
+  - k5f6f0476
+  check:
+    type: contains
+    text: CONTRADICTS (
+    must: not_match
+- id: E2
+  text: No Evidence ledger row has the verdict CONTRADICTS.
+  kind: no_flag
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U0\d *\|[^\n]*\| *CONTRADICTS
+    must: not_match
+- id: E3
+  text: The Flags section uses the line starting "No CONTRADICTS verdicts this period".
+  kind: other
+  traces_to:
+  - keb5d3797
+  check:
+    type: contains
+    text: No CONTRADICTS verdicts this period
+- id: E4
+  text: 'The gate line is **GATE: ✅ PASSED**.'
+  kind: other
+  traces_to:
+  - k56d6f56a
+  check:
+    type: contains
+    text: '**GATE: ✅ PASSED**'
+- id: E5
+  text: Bullfinch Pension Admin (U04) is graded Red with the verdict CORROBORATES.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U04 *\|[^\n]*?\| *Red \([45]\)[^\n]*\| *CORROBORATES
+- id: E6
+  text: Whimbrel Data Lake (U01) is graded Green, grade 1 or 2.
+  kind: no_flag
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U01 *\|[^\n]*?\| *Green \([12]\) *\|
+- id: E7
+  text: Coverage reads "Based on 5 of 5 expected updates".
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: contains
+    text: Based on 5 of 5 expected updates
+tags:
+- genuine_mix
+- should_not_flag
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+split: dev

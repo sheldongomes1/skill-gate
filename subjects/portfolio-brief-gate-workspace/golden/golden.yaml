@@ -1,0 +1,29 @@
+schema_version: 1
+draws:
+- drawn_at: '2026-09-25T22:47:00Z'
+  seed: 20260925
+  pool:
+  - pbg-01
+  - pbg-02
+  - pbg-03
+  - pbg-04
+  - pbg-05
+  - pbg-06
+  - pbg-07
+  - pbg-08
+  - pbg-09
+  - pbg-10
+  - pbg-11
+  - pbg-12
+  - pbg-13
+  - pbg-14
+  - pbg-15
+  - pbg-16
+  holdout_count: 5
+  holdout:
+  - pbg-02
+  - pbg-03
+  - pbg-09
+  - pbg-11
+  - pbg-13
+holdout_share: 0.3

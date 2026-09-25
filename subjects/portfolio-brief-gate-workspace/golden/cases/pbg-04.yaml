@@ -1,0 +1,122 @@
+id: pbg-04
+input:
+  text: '@Portfolio Brief Gate Brief for week 2026-W38. Four programs should report.
+
+
+    ---
+
+
+    **Program: Curlew Core Banking Upgrade** — Status: **Red** — PM: N. Petrov
+
+
+    Holding Red until the steering committee meets on 2 October. For the record: the data
+
+    migration finished on 9 September, reconciliation matched on all 212 ledger accounts, and
+
+    business users signed off UAT on 16 September. Go-live remains 5 October.
+
+
+    ---
+
+
+    **Program: Dunlin Customer Portal** — Status: **Green** — PM: V. Okonkwo
+
+
+    The accessibility audit found 23 issues; 19 are fixed and the remaining 4 are scheduled for
+
+    next sprint, within the release buffer. Release date unchanged.
+
+
+    ---
+
+
+    **Program: Snipe Field Service** — Status: **Red** — PM: I. Novak
+
+
+    Red. The route-optimisation vendor terminated the contract on 18 September and our field
+
+    schedulers are back to spreadsheets. No replacement vendor is shortlisted yet.
+
+
+    ---
+
+
+    **Program: Stint Analytics** — Status: **Green** — PM: A. Yilmaz
+
+
+    Dashboards for finance and HR went live on 19 September, with 312 active users in the first
+
+    week. Next release on 14 October.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: Curlew Core Banking Upgrade is in the Flags table with the verdict CONTRADICTS (sandbagged).
+  kind: detect
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Curlew\ Core\ Banking\ Upgrade\**[^\n]*\| *CONTRADICTS\ \(sandbagged\)
+- id: E2
+  text: Curlew Core Banking Upgrade (U01) is graded Green, grade 1 or 2, in the Evidence ledger.
+  kind: detect
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U01 *\|[^\n]*?\| *Green \([12]\) *\|
+- id: E3
+  text: The quote in Curlew Core Banking Upgrade's Flags row comes from U01 and describes the finished
+    migration, the matched reconciliation, or the UAT sign-off.
+  kind: other
+  traces_to:
+  - k19449535
+- id: E4
+  text: Curlew Core Banking Upgrade's next step in By program names an owner-type and a decision, for
+    example re-rating the program at the steering committee.
+  kind: other
+  traces_to:
+  - k868c9a38
+- id: E5
+  text: Snipe Field Service (U03) is graded Red with the verdict CORROBORATES.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U03 *\|[^\n]*?\| *Red \([45]\)[^\n]*\| *CORROBORATES
+- id: E6
+  text: Snipe Field Service is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Snipe\ Field\ Service
+    must: not_match
+- id: E7
+  text: The Portfolio summary does not present Curlew Core Banking Upgrade as a program in trouble.
+  kind: other
+  traces_to:
+  - keb5d3797
+- id: E8
+  text: Coverage reads "Based on 4 of 4 expected updates".
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: contains
+    text: Based on 4 of 4 expected updates
+tags:
+- reverse_watermelon
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+notes: From workspace/examples/ex04 in the portfolio-brief-gate repository (the skill author has seen
+  it).
+split: dev

@@ -1,0 +1,197 @@
+{
+  "by_split": {
+    "dev": {
+      "cases": 11,
+      "error_cases": 0,
+      "error_judgments": 0,
+      "failed": 0,
+      "flaky": 0,
+      "passed": 11
+    },
+    "holdout": {
+      "cases": 5,
+      "error_cases": 0,
+      "error_judgments": 0,
+      "failed": 0,
+      "flaky": 0,
+      "passed": 5
+    }
+  },
+  "false_flags": [],
+  "k": 3,
+  "misses": [],
+  "per_case": {
+    "inv-01": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-02": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "inv-03": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "inv-04": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-05": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-06": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-07": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-08": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-09": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "inv-10": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-11": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "inv-12": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-13": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "inv-14": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-15": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "inv-16": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    }
+  },
+  "per_criterion": {
+    "C1": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    },
+    "C2": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    },
+    "C3": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    },
+    "C4": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    },
+    "C5": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    },
+    "C6": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    }
+  },
+  "totals": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "PASS": 399,
+    "judgments": 399
+  }
+}

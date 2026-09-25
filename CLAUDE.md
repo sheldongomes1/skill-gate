@@ -14,7 +14,7 @@ Workspace", v2).
 - The PRD is `PRD.md` in this folder. It is git-ignored because the repo is public: never commit
   it or quote large parts of it into committed files. If it is missing, ask the owner to copy it
   in.
-- `ASSUMPTIONS.md` records every interpretation (A1–A51 so far). `CHANGELOG.md` has what each
+- `ASSUMPTIONS.md` records every interpretation (A1–A71 so far). `CHANGELOG.md` has what each
   milestone added.
 
 ## Rules from the PRD (section 0), plus the owner's
@@ -35,13 +35,18 @@ Workspace", v2).
 
 ## Status
 
-- M1 (PBG Workspace edition), M2 (core CLI) and M3 (API mode, estimate and budget cap,
-  calibration, check-stale, CI) are done and merged (portfolio PRs #1–#3).
-- **Next: M4**, only after the owner says go. It covers the interactive `interview`, the D2b
-  skill (`SKILL.md` plus Gemini Gem instructions), the invoice dataset and four-step demo, the
-  PBG dogfood receipt, `SPEC.md` and `docs/one-pager.md`. It is accepted when every PRD §7
-  checkbox passes. Layout is in PRD §8.
-- API mode has not yet run against the real Gemini API. The first real run is part of M4.
+- M1 (PBG Workspace edition), M2 (core CLI), M3 (API mode, estimate and budget cap,
+  calibration, check-stale, CI) and M4 (interactive interview, the D2b skill in `skill/`, the
+  invoice demo in `demo/`, the dogfood run in `subjects/`, `SPEC.md`, `docs/one-pager.md`)
+  are done. The M4 checklist against PRD §7 is in `docs/m4-checklist.md`.
+- **Waiting on the owner:** judge calibration. Rule 7 above forbids the model from labeling.
+  Blind sheets are exported under `demo/calibration/pending-*/` and
+  `subjects/portfolio-brief-gate-workspace/calibration/pending-*/`. After
+  `skillgate calibrate --import <sheet>/labels.csv --by "Name"`, run `skillgate receipt` again in
+  that project (a new receipt folder; the old one stays and still verifies).
+- API mode has run for real against Gemini (`gemini-3.8-flash`) and the judge against Claude
+  (`claude-opus-5`). Costs are in each receipt. Lesson: Gemini's thinking counts against
+  `max_output_tokens`; use a large cap (the demo uses 16000, the dogfood 32000).
 
 ## Setup and commands
 
@@ -65,9 +70,9 @@ python -c "import anthropic; print(anthropic.Anthropic().models.retrieve('claude
 python -c "from google import genai; m = genai.Client().models.get(model='gemini-3.8-flash'); print(m.name, m.version)"
 ```
 
-Before pushing, run what CI runs (`../../.github/workflows/skill-gate.yml`): `pytest`, then
+Before pushing, run what CI runs (`.github/workflows/ci.yml`): `pytest`, then
 `skillgate verify-receipt` on every committed `*/receipts/*/receipt.json`, then `skillgate
-check-stale` in `examples/refund-triage`. If a change alters receipts, the committed example
+check-stale` in `examples/refund-triage`, `demo` (both configs) and the dogfood subject. If a change alters receipts, the committed example
 stops verifying: regenerate it with `examples/refund-triage/reproduce.sh`. Receipts and runs
 are never overwritten, so delete the old example run and receipt folders first.
 

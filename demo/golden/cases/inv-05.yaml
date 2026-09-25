@@ -1,0 +1,29 @@
+id: inv-05
+input:
+  text: '@Invoice Review Please review this invoice.'
+  files:
+  - inputs/new/INV-HOS-2026-0110.md
+expectations:
+- id: E1
+  text: The total due of 560.88, which is not subtotal plus VAT (506.88), is flagged as TOTAL.
+  kind: detect
+  traces_to:
+  - kd54be597
+  check:
+    type: regex
+    pattern: ^- TOTAL\b
+- id: E2
+  text: The decision is HOLD.
+  kind: other
+  traces_to:
+  - ke177ec26
+  check:
+    type: regex
+    pattern: '^Decision: HOLD'
+tags:
+- total
+source: expert
+confirmed_by: Demo author (Claude Code build session, 2026-09-25)
+confirmed_at: '2026-09-25'
+notes: Lines, subtotal and VAT are right; the grand total is wrong.
+split: dev

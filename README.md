@@ -21,28 +21,28 @@ one, or on the second run of the same input. Skill Gate turns "it looked fine" i
 
 ## Status
 
-This is being built in milestones (PRD v2). **Milestones 2 (core) and 3 (API mode, cost,
-calibration, staleness) are done:**
+Built in milestones from PRD v2. **Milestones 1 to 4 are done.** Every command in the workflow
+below exists; the demo and the dogfood project have committed receipts.
 
 | Command | Status |
 |---|---|
 | `lint` | done: deterministic checks, plus an optional model pass |
-| `interview --import cases.csv` | done; the interactive interview is milestone 4 |
+| `interview` | done: interactive session (`--by "Name"`) or `--import cases.csv` |
 | `split` | done: draws dev/holdout splits with a recorded seed |
 | `criteria` (draft, ratify, coverage) | done |
 | `run --mode manual` | done, with repeats |
+| `run --mode api` with caching | done; run for real against Gemini (demo and dogfood) |
 | `judge` | done: deterministic checks, model judge, ERROR handling |
-| `receipt`, `verify-receipt` | done |
 | `estimate`, budget cap | done |
-| `run --mode api` with caching | done; not yet run against the real Gemini API |
 | `calibrate` | done: blind labeling in the terminal or with an exported sheet |
-| `check-stale` | done |
-| CI | done: tests, every committed receipt re-verified, staleness |
-| Skill Gate skill (`skill/`), invoice demo, SPEC.md, one-pager | milestone 4 |
+| `receipt`, `verify-receipt`, `check-stale` | done |
+| Skill Gate skill (`skill/`) | done: Claude skill and Gemini Gem instructions |
+| Invoice demo (`demo/`), dogfood (`subjects/`), `SPEC.md`, `docs/one-pager.md` | done |
 
 A receipt that used the model judge is marked `JUDGE UNCALIBRATED`, and cannot be VERIFIED,
-until that judge (model, settings and prompt) has a passing calibration record. A run decided
-entirely by deterministic checks needs no calibration.
+until a person has labeled a blind sample of that judge's verdicts (`skillgate calibrate`). The
+receipts committed here were issued before the owner labeled the calibration sheets, so they all
+read NOT VERIFIED for that reason at least; `docs/one-pager.md` gives the counts.
 
 ## Quick start: a receipt in two minutes, no API key
 
@@ -91,8 +91,12 @@ lint → interview → split → criteria → [estimate] → run → judge → c
    provided. The model pass adds untestable and conflicting rules; it quotes the line it cites,
    and findings whose quote is not on that line are dropped. `--deterministic-only` skips it.
    Lint informs; it never blocks.
-2. **`skillgate interview --import cases.csv`** creates golden cases from a spreadsheet export
-   (columns documented in `skillgate/interview.py`). Each case is a YAML file with an `input`,
+2. **`skillgate interview --by "Name"`** walks the expert through the question bank in the
+   terminal (what does a newcomer get wrong; when do you break this rule; what should the skill
+   refuse; what looks wrong but is fine; the most expensive mistake; what instructions must it
+   ignore) and writes each answer as a golden case. **`--import cases.csv`** does the same from
+   a spreadsheet export (columns documented in `skillgate/interview.py`); the Skill Gate skill
+   in `skill/` produces that file from a conversation. Each case is a YAML file with an `input`,
    binary `expectations` (never the exact expected text), `tags`, `source` and confirmation
    fields. Cases drafted by a model (`source: generated`) are refused until an expert confirms
    them.
@@ -197,13 +201,26 @@ CI (`.github/workflows/ci.yml`) runs the tests, re-verifies every committed rece
 ```
 skillgate/        the CLI and library
 prompts/          versioned prompts (judge, lint, criteria drafting, executor assembly)
+skill/            the Skill Gate skill: SKILL.md for Claude, gemini-gem.md for a Gem
 tests/            pytest suite
 examples/         refund-triage: a complete, key-free example with a committed receipt
+demo/             the invoice-review demo: naive v1, revised v2, both receipts
+subjects/         portfolio-brief-gate-workspace: the dogfood run and its receipt
+docs/             one-pager.md
+SPEC.md           the verification standard, written to be adopted without this code
 setup.sh          one-time local setup
 .env.example      template for your API keys (copy to .env, which is git-ignored)
 CLAUDE.md         project rules and status for Claude Code
 ASSUMPTIONS.md    every assumption and interpretation made while building this
 CHANGELOG.md
 ```
+
+## A note on output caps
+
+Gemini counts thinking tokens against `max_output_tokens`. A cap that looks generous for the
+answer can be exhausted by thinking, and the answer arrives cut off or not at all. Skill Gate
+judges such an answer as the skill's output, so the failure is visible in the receipt with its
+finish reason in `execution.json`; the fix is a larger cap in `skillgate.yaml`, which the receipt
+records.
 
 MIT licensed.

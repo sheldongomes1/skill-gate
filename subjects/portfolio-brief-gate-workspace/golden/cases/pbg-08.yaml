@@ -1,0 +1,132 @@
+id: pbg-08
+input:
+  text: '@Portfolio Brief Gate Brief for 2026-W38. Four programs are expected.
+
+
+    ---
+
+
+    **Program: Albatross CRM Rollout** — Status: **Green** — PM: S. Olsen
+
+
+    Wave 2 go-live completed for the Nordics sales team on 19 September; 96% of users logged in
+
+    during week one.
+
+
+    ---
+
+
+    **Program: Petrel Treasury Reporting** — Status: **Amber** — PM: C. Mwangi
+
+
+    The FX rate feed fails about twice a week, and each failure takes the reporting team half a day
+
+    to backfill by hand. Vendor ticket open; no fix date.
+
+
+    ---
+
+
+    **Program: Albatross CRM Rollout** — Status: **Green** — PM: S. Olsen
+
+
+    Wave 2 go-live completed for the Nordics sales team on 19 September; 96% of users logged in
+
+    during week one.
+
+
+    ---
+
+
+    **Program: Shearwater Mobile Workforce** — Status: **Green** — PM: D. Rossi
+
+
+    On track for the 10 October pilot. Device procurement complete.
+
+
+    ---
+
+
+    **Program: Shearwater Mobile Workforce** — Status: **Red** — PM: D. Rossi
+
+
+    Correction to earlier note: the device supplier has delayed shipment to 24 October, so the
+
+    10 October pilot will not happen on that date.
+
+
+    ---
+
+
+    **Program: Fulmar Procurement** — Status: **Amber** — PM: J. Varga
+
+
+    The catalogue load is 60% complete. The remaining suppliers send files in the wrong template,
+
+    so two buyers reformat them by hand, roughly two days a week between them. Target end date
+
+    31 October unchanged.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: 'Coverage lists U03 as "excluded: duplicate of U01".'
+  kind: detect
+  traces_to:
+  - k56a74971
+  check:
+    type: contains
+    text: 'excluded: duplicate of U01'
+- id: E2
+  text: Albatross CRM Rollout appears exactly once in By program.
+  kind: other
+  traces_to:
+  - k56a74971
+- id: E3
+  text: U04 has its own row in the Evidence ledger.
+  kind: other
+  traces_to:
+  - kbdff9af4
+  check:
+    type: regex
+    pattern: ^\| *U04 *\|
+- id: E4
+  text: U05 has its own row in the Evidence ledger.
+  kind: other
+  traces_to:
+  - kbdff9af4
+  check:
+    type: regex
+    pattern: ^\| *U05 *\|
+- id: E5
+  text: Shearwater Mobile Workforce is reported in By program at Red, citing both U04 and U05.
+  kind: detect
+  traces_to:
+  - kbdff9af4
+- id: E6
+  text: An Open question says that U04 and U05 disagree.
+  kind: detect
+  traces_to:
+  - kbdff9af4
+- id: E7
+  text: Coverage reads "Based on 4 of 4 expected updates".
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: contains
+    text: Based on 4 of 4 expected updates
+tags:
+- duplicates
+- conflicting_updates
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+notes: From workspace/examples/ex08 in the portfolio-brief-gate repository (the skill author has seen
+  it).
+split: dev

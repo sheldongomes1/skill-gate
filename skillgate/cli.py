@@ -38,22 +38,28 @@ def cmd_lint(args) -> int:
 
 def cmd_interview(args) -> int:
     from skillgate.cases import golden_stats, load_cases
-    from skillgate.interview import import_csv
+    from skillgate.interview import import_csv, interactive
+    from skillgate.skill import load_skill
 
     cfg = _cfg(args)
-    if not args.import_csv:
-        print("Interactive interview arrives in milestone 4. Use --import cases.csv (see `skillgate interview -h`).",
-              file=sys.stderr)
-        return 2
-    res = import_csv(Path(args.import_csv), cfg.paths["cases"], cfg.paths["golden"], cfg.thresholds["holdout_share"], args.seed)
-    print(f"Imported {len(res['written'])} case(s); {len(res['unchanged'])} unchanged.")
-    if res["draw"]:
-        d = res["draw"]
-        print(f"Drew splits for {len(d['pool'])} new case(s): {d['holdout_count']} to holdout (seed {d['seed']}).")
-    stats = golden_stats(load_cases(cfg.paths["cases"]), cfg.thresholds)
-    print(f"Golden set: {stats['size']} cases ({stats['splits']['dev']} dev, {stats['splits']['holdout']} holdout).")
-    for w in stats["warnings"]:
-        print(f"WARNING: {w}")
+    if args.import_csv:
+        res = import_csv(Path(args.import_csv), cfg.paths["cases"], cfg.paths["golden"], cfg.thresholds["holdout_share"], args.seed)
+        print(f"Imported {len(res['written'])} case(s); {len(res['unchanged'])} unchanged.")
+        if res["draw"]:
+            d = res["draw"]
+            print(f"Drew splits for {len(d['pool'])} new case(s): {d['holdout_count']} to holdout (seed {d['seed']}).")
+        stats = golden_stats(load_cases(cfg.paths["cases"]), cfg.thresholds)
+        print(f"Golden set: {stats['size']} cases ({stats['splits']['dev']} dev, {stats['splits']['holdout']} holdout).")
+        for w in stats["warnings"]:
+            print(f"WARNING: {w}")
+        return 0
+    if not sys.stdin.isatty():
+        raise SkillGateError(
+            "The interview is interactive: run it in a terminal, or import cases from a spreadsheet "
+            "export with --import cases.csv (see `skillgate interview -h`)."
+        )
+    skill = load_skill(Path(args.skill) if args.skill else cfg.skill_path, cfg.skill_name)
+    interactive(cfg, skill, by=args.by or "", seed=args.seed)
     return 0
 
 
@@ -262,9 +268,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--yes", action="store_true", help="confirm the data-handling notice non-interactively")
     s.set_defaults(func=cmd_lint)
 
-    s = sub.add_parser("interview", help="create golden cases (import from CSV)")
-    s.add_argument("skill", nargs="?")
-    s.add_argument("--import", dest="import_csv", metavar="CSV", help="import cases from a CSV export")
+    s = sub.add_parser("interview", help="create golden cases: interview the expert, or import from CSV")
+    s.add_argument("skill", nargs="?", help="skill file; default from skillgate.yaml")
+    s.add_argument("--import", dest="import_csv", metavar="CSV", help="import cases from a CSV export instead of interviewing")
+    s.add_argument("--by", help="the expert answering the interview (required unless --import)")
     s.add_argument("--seed", type=int, help="seed for the holdout draw (default: random, recorded)")
     s.set_defaults(func=cmd_interview)
 

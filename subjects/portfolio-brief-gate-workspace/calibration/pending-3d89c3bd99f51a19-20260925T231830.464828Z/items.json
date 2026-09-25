@@ -1,0 +1,225 @@
+{
+  "identity": {
+    "model": "claude-opus-5",
+    "prompt_sha256": "b21566561723da9c6ecc89694ed211b1ed72d0eb8f2cc95d25eaf3f668414f2d",
+    "settings": {
+      "effort": "high",
+      "max_tokens": 16000
+    }
+  },
+  "items": [
+    {
+      "case_id": "pbg-14",
+      "check_id": "C3",
+      "item_id": "I001",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-14/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-08",
+      "check_id": "E2",
+      "item_id": "I002",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-08/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-04",
+      "check_id": "E7",
+      "item_id": "I003",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-04/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-16",
+      "check_id": "C3",
+      "item_id": "I004",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-16/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-06",
+      "check_id": "C3",
+      "item_id": "I005",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-06/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-01",
+      "check_id": "C3",
+      "item_id": "I006",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-01/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-10",
+      "check_id": "C3",
+      "item_id": "I007",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-10/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-12",
+      "check_id": "E2",
+      "item_id": "I008",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-12/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-16",
+      "check_id": "E6",
+      "item_id": "I009",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-16/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-14",
+      "check_id": "C4",
+      "item_id": "I010",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-14/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-12",
+      "check_id": "C3",
+      "item_id": "I011",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-12/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-14",
+      "check_id": "C4",
+      "item_id": "I012",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-14/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-01",
+      "check_id": "C4",
+      "item_id": "I013",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-01/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-06",
+      "check_id": "C4",
+      "item_id": "I014",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-06/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-14",
+      "check_id": "C4",
+      "item_id": "I015",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-14/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-01",
+      "check_id": "C3",
+      "item_id": "I016",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-01/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-08",
+      "check_id": "C4",
+      "item_id": "I017",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-08/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-16",
+      "check_id": "C4",
+      "item_id": "I018",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-16/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-15",
+      "check_id": "C3",
+      "item_id": "I019",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-15/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-16",
+      "check_id": "C4",
+      "item_id": "I020",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-16/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-10",
+      "check_id": "C3",
+      "item_id": "I021",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-10/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-05",
+      "check_id": "C4",
+      "item_id": "I022",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-05/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-07",
+      "check_id": "C4",
+      "item_id": "I023",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-07/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-05",
+      "check_id": "E5",
+      "item_id": "I024",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-05/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-12",
+      "check_id": "E2",
+      "item_id": "I025",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-12/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-12",
+      "check_id": "C3",
+      "item_id": "I026",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-12/3.json",
+      "repeat": 3
+    },
+    {
+      "case_id": "pbg-05",
+      "check_id": "C4",
+      "item_id": "I027",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-05/2.json",
+      "repeat": 2
+    },
+    {
+      "case_id": "pbg-15",
+      "check_id": "C3",
+      "item_id": "I028",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-15/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-08",
+      "check_id": "E5",
+      "item_id": "I029",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-08/1.json",
+      "repeat": 1
+    },
+    {
+      "case_id": "pbg-04",
+      "check_id": "C4",
+      "item_id": "I030",
+      "judgment_file": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z/judgments/pbg-04/3.json",
+      "repeat": 3
+    }
+  ],
+  "schema_version": 1,
+  "seed": 20260925,
+  "source": "runs/20260925T230914.563034Z-api/judge-20260925T231439.382257Z"
+}

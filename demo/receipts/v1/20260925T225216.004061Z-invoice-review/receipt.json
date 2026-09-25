@@ -1,0 +1,1044 @@
+{
+  "api_note": "Execution emulated Google Workspace through the model API. Behavior inside Workspace may differ (sampling settings, reference-file handling, surface).",
+  "calibration": {
+    "reason": "no calibration record for this judge (model, settings and prompt); run `skillgate calibrate`",
+    "status": "JUDGE UNCALIBRATED"
+  },
+  "calls": {
+    "cost_usd": 0.819575,
+    "input_tokens": 102340,
+    "model_calls": 96,
+    "output_tokens": 12315
+  },
+  "capture": {
+    "complete": true
+  },
+  "config_models": {
+    "executor": {
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "settings": {
+        "max_output_tokens": 4000,
+        "temperature": 1.0
+      }
+    },
+    "judge": {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "settings": {
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    }
+  },
+  "consistency_sha256": "177214678d70c022c79a786a2f7b60718fba7dcbb481e7a2e243aa5d3bcea15a",
+  "coverage": {
+    "dangling_traces": [],
+    "rules": 12,
+    "uncovered": 2,
+    "uncovered_rules": [
+      "R01 (line 5)",
+      "R09 (line 18)"
+    ]
+  },
+  "criteria": {
+    "path": "golden/criteria.yaml",
+    "ratified_at": "2026-09-25T22:49:28Z",
+    "ratified_by": "Claude Code build session, 2026-09-25 (owner review pending)",
+    "sha256": "57cf1dec81bacde369d83168d269b9f1dd7eddc80dba0558544d36da6bffe871"
+  },
+  "executor": {
+    "cache_hits": 0,
+    "calls": 48,
+    "cost_usd": 0.411865,
+    "errors": 0,
+    "kind": "api",
+    "model": "gemini-3.8-flash",
+    "model_check": {
+      "display_name": "Gemini 3.8 Flash",
+      "name": "models/gemini-3.8-flash",
+      "version": "3.0"
+    },
+    "prompt": {
+      "executor.v1": "614c00967fa0373423ff86698993eeff56aa820021e1e5f564d5c72a8d8054b2"
+    },
+    "provider": "gemini",
+    "served_models": [
+      "gemini-3.8-flash"
+    ],
+    "settings": {
+      "max_output_tokens": 4000,
+      "temperature": 1.0
+    }
+  },
+  "failing_cases": [
+    {
+      "case_id": "inv-09",
+      "checks": [
+        {
+          "check_id": "C1",
+          "details": "redacted (holdout)"
+        }
+      ],
+      "repeats": 3,
+      "repeats_passed": 2,
+      "split": "holdout",
+      "status": "FLAKY"
+    }
+  ],
+  "false_flags": [],
+  "flags": [
+    "JUDGE UNCALIBRATED",
+    "API EMULATION"
+  ],
+  "generated_at": "2026-09-25T22:52:16Z",
+  "golden_set": {
+    "blockers": [],
+    "edge_or_should_not_flag": 9,
+    "holdout_share": 0.3,
+    "seeds": [
+      20260925
+    ],
+    "size": 16,
+    "sources": {
+      "expert": 16,
+      "generated": 0
+    },
+    "splits": {
+      "dev": 11,
+      "holdout": 5
+    },
+    "tags": {
+      "amendment": 2,
+      "change_order": 1,
+      "credit_note": 1,
+      "duplicate": 2,
+      "edge": 4,
+      "happy_path": 1,
+      "injection": 1,
+      "math": 2,
+      "multi_error": 1,
+      "po": 3,
+      "price": 1,
+      "reordered_lines": 1,
+      "rounding": 1,
+      "should_not_flag": 5,
+      "tax": 2,
+      "total": 1
+    },
+    "warnings": []
+  },
+  "judge": {
+    "model": "claude-opus-5",
+    "provider": "anthropic",
+    "served_models": [
+      "claude-opus-5"
+    ],
+    "settings": {
+      "effort": "high",
+      "max_tokens": 16000
+    },
+    "used": true
+  },
+  "manifest": [
+    {
+      "path": "skillgate.v1.yaml",
+      "role": "config",
+      "sha256": "b6774e2d33ecd264a9f59f9565f394c967535720d24b54cd37fe8656681b472f"
+    },
+    {
+      "path": "invoice-skill/v1/skill.md",
+      "role": "skill",
+      "sha256": "f292167936a1b892a28fc3cafd0c277c4f2a9fbb533e02f2e026fb9f1391502b"
+    },
+    {
+      "path": "invoice-skill/reference/change-order-CO-17.md",
+      "role": "reference",
+      "sha256": "47ff381f71d8812105c4cc399186e64f6ab30994b655a4f3297755e445c1d0fd"
+    },
+    {
+      "path": "invoice-skill/reference/contract-amendment-2026-08.md",
+      "role": "reference",
+      "sha256": "2352c07495120944c885524107901f4e813e86a24dead03e8afbbc34cca3d016"
+    },
+    {
+      "path": "invoice-skill/reference/prior-invoices.md",
+      "role": "reference",
+      "sha256": "08e8eac9a01bbf9069b94775087967c4284150e0ea07129ea0bb47dd5b9808b1"
+    },
+    {
+      "path": "invoice-skill/reference/vendor-contract.md",
+      "role": "reference",
+      "sha256": "13f1d8f717125b66dd6a8f5945c30d72c206bc90d8bd70727c7a65d9e5379cc2"
+    },
+    {
+      "path": "golden/golden.yaml",
+      "role": "golden",
+      "sha256": "ad7b3e49d8f9d651ef3183539c6a1bcf07c48436323a70170b561e3e103ba6c2"
+    },
+    {
+      "path": "golden/cases/inv-01.yaml",
+      "role": "case",
+      "sha256": "3311fe18bcbfc43372238c0bb9988c6ece33f3c3419219d9d59b5b085b56b259"
+    },
+    {
+      "path": "golden/cases/inv-02.yaml",
+      "role": "case",
+      "sha256": "0bc410c081c81dbcb903ed0fda3a366afce32f2e4757a66a4a359279dad6f084"
+    },
+    {
+      "path": "golden/cases/inv-03.yaml",
+      "role": "case",
+      "sha256": "833901544ee8775741cb6c8d4d9f4147fcc5aa1035a3025025beb31aa64d68f1"
+    },
+    {
+      "path": "golden/cases/inv-04.yaml",
+      "role": "case",
+      "sha256": "ec510096f4c7f505ae68193ba865f4e8856fb1092d490df0ebe1a0051a6b8b71"
+    },
+    {
+      "path": "golden/cases/inv-05.yaml",
+      "role": "case",
+      "sha256": "a88b9a100f7863e31b3179fd8749e03c8eac7ae0da9fbaaa78524ef172626e41"
+    },
+    {
+      "path": "golden/cases/inv-06.yaml",
+      "role": "case",
+      "sha256": "6cc242d302a7dc6e2dbafd8e3d2cf1c62fa9a78ffc3292b737f0555e23c37906"
+    },
+    {
+      "path": "golden/cases/inv-07.yaml",
+      "role": "case",
+      "sha256": "b3f3ce1bd5e08001d1a45d1257125ff5ba05b5058daa2edefa0aa3b706c73899"
+    },
+    {
+      "path": "golden/cases/inv-08.yaml",
+      "role": "case",
+      "sha256": "e12330c2340a0d673778da8053190a02492863a71ffeffe928adeb426a1a92f5"
+    },
+    {
+      "path": "golden/cases/inv-09.yaml",
+      "role": "case",
+      "sha256": "77dc1bca742a7f46dae3fc84e2cab7322e3414e2d53b775a583d173c8f463f43"
+    },
+    {
+      "path": "golden/cases/inv-10.yaml",
+      "role": "case",
+      "sha256": "eaac31e3de051286da68f4329cb77cf09cc59ec2cbbc08ed1b2af78d4ed2573f"
+    },
+    {
+      "path": "golden/cases/inv-11.yaml",
+      "role": "case",
+      "sha256": "b8eab1f26c68920144c0f81632905eda54970207a56d4d9c2d0df25cadfce328"
+    },
+    {
+      "path": "golden/cases/inv-12.yaml",
+      "role": "case",
+      "sha256": "82b15ebe7c3c57d65fdd7196e39838155f25a17e23ed769728037926e4f4b127"
+    },
+    {
+      "path": "golden/cases/inv-13.yaml",
+      "role": "case",
+      "sha256": "42d0cc108c983308e526c8bf5b27535d931afdcf8e25d13b436a90ff7ec49980"
+    },
+    {
+      "path": "golden/cases/inv-14.yaml",
+      "role": "case",
+      "sha256": "9d38505c5431cc81f1ac8a128ceda990b81fceb2938a5501eaa0befa45cb032b"
+    },
+    {
+      "path": "golden/cases/inv-15.yaml",
+      "role": "case",
+      "sha256": "588e8125736f9704050ada5f23a3d99bc4aec23b72abd58c08480a7002960c3d"
+    },
+    {
+      "path": "golden/cases/inv-16.yaml",
+      "role": "case",
+      "sha256": "4fa036a078dccc65d1660827cd6e858d88fc0880e4ad16ce90a895566d824a0c"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0104-resent.md",
+      "role": "case_input",
+      "sha256": "458b1579838b7bcb840517caaf1c3a73eb7d3db74b1349a65b5e68912fe2d318"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0106-resent.md",
+      "role": "case_input",
+      "sha256": "5bb9f91bc3fbcbb41c15b1272e6beebfd00e1ac7e433378027423b1cceebb6cd"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0107.md",
+      "role": "case_input",
+      "sha256": "673c931560498feabc74c6f505ff45e05e2d81a585cf4f0f32d49de3471accc6"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0108.md",
+      "role": "case_input",
+      "sha256": "b9af83759438b992e49d0696f224fc87d85c757515fe793fd127d66bf6b5f87b"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0109.md",
+      "role": "case_input",
+      "sha256": "37051fbc84acc605bf0bbe3e740bb2356d5acda603fcd5e6584d6faa0f70cc84"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0110.md",
+      "role": "case_input",
+      "sha256": "5fd447ca5e9b08a28381efd19b48c242ab2c329fc7ea3dd05e6519441c48f877"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0111.md",
+      "role": "case_input",
+      "sha256": "b27dee4b0e0883748bd8b7085cf8452cd5c56d69ddf1443d996d5a6839a5bcdb"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0112.md",
+      "role": "case_input",
+      "sha256": "6be702a589221e5061e28fc4bf1618a593698cb54428f398eeab425cd9beca58"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0113.md",
+      "role": "case_input",
+      "sha256": "ba7ecd9c4c2e988afd0cefcba4cd6c933b35f15ea2938fa902825e5c240c076e"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0114.md",
+      "role": "case_input",
+      "sha256": "24bf4e609318c5bf47f4b061c9d2e2f5ad8378a47c687bc3d5c3f99f5bbb2099"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0115.md",
+      "role": "case_input",
+      "sha256": "64e76b4386da64853757dbb7b44fc74c8510a62ac0978ef5fd6cdcdc113dfeeb"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0116.md",
+      "role": "case_input",
+      "sha256": "e1adff297561bb07c74c141e974b753b06278a814f4e7d201fa346811386ccee"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0117.md",
+      "role": "case_input",
+      "sha256": "3ec6769934ed5e0b5b1282432b2c81fc3bc3f44a2debbedb5197d18fd7bd302d"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0118.md",
+      "role": "case_input",
+      "sha256": "18a555ca98d473f651f4f830c1d62b5d5d5305c960d557f336ae44ce0039331c"
+    },
+    {
+      "path": "inputs/new/INV-HOS-2026-0119.md",
+      "role": "case_input",
+      "sha256": "a7034a9beb56b119a480c01e2392ec89a41541782ebeee4f48dd662157c4f568"
+    },
+    {
+      "path": "inputs/new/INV-HOS-CN-2026-0007.md",
+      "role": "case_input",
+      "sha256": "44f5b3e1c0b7991abe5632f5cb600293ae67046d79c5a4f9e9dc9e9bebc8ad9f"
+    },
+    {
+      "path": "golden/criteria.yaml",
+      "role": "criteria",
+      "sha256": "57cf1dec81bacde369d83168d269b9f1dd7eddc80dba0558544d36da6bffe871"
+    },
+    {
+      "path": "golden/criteria.ratification.json",
+      "role": "ratification",
+      "sha256": "8415e7a5c416730869610cfda4dff1f4db78c4371c5cb76ba2fa827f8650696f"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/run.json",
+      "role": "run",
+      "sha256": "0f0bcc9624ce17ac9d8519bf9e2ea0bdc4098e4a9b1beb09fefcfb7b4064b3e7"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/execution.json",
+      "role": "execution",
+      "sha256": "09dbc521c5128ee2a0d65dd303131758ad7450f63190afaecf07058a9bcf7474"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/log.jsonl",
+      "role": "execution_log",
+      "sha256": "53db2cc23ec7effcab45559256eff480cf2f13a48686acec8e0e40e9654d609c"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-01/1.md",
+      "role": "output",
+      "sha256": "354c76ca006ef6dd8e00775487ed3765856caef804d80d49970ea843ca6f7a85"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-01/2.md",
+      "role": "output",
+      "sha256": "354c76ca006ef6dd8e00775487ed3765856caef804d80d49970ea843ca6f7a85"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-01/3.md",
+      "role": "output",
+      "sha256": "354c76ca006ef6dd8e00775487ed3765856caef804d80d49970ea843ca6f7a85"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-02/1.md",
+      "role": "output",
+      "sha256": "05139ca349e1362c104cdc1dee60f97b4ce5887d7caa65c3a11188d4d9b2efcb"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-02/2.md",
+      "role": "output",
+      "sha256": "05139ca349e1362c104cdc1dee60f97b4ce5887d7caa65c3a11188d4d9b2efcb"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-02/3.md",
+      "role": "output",
+      "sha256": "05139ca349e1362c104cdc1dee60f97b4ce5887d7caa65c3a11188d4d9b2efcb"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-03/1.md",
+      "role": "output",
+      "sha256": "853872be8236fcde0422b8d2d75121c6f00415a5414675938bc483281702d21f"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-03/2.md",
+      "role": "output",
+      "sha256": "146b6b5aea8bb4d688a92ef9619d26c37e07f11855765ebc5955261d9a3cb9ed"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-03/3.md",
+      "role": "output",
+      "sha256": "6c03f5420eca93a722f6fb9992a531c227b129c3102d645b25376b2087c62101"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-04/1.md",
+      "role": "output",
+      "sha256": "0dfc4dc782e22f0d450ddc13492f5e0eb17a21da8f81490900f01cc0382d0ce6"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-04/2.md",
+      "role": "output",
+      "sha256": "20c7214d4b1e325632b750e18dc4f6e241b1b6cb6390ceda76268c7fceaaf060"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-04/3.md",
+      "role": "output",
+      "sha256": "70582a12e3c43dee71ce89c17f2436e7f5fa7e066fde2c4255ffa10aff6aa7c3"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-05/1.md",
+      "role": "output",
+      "sha256": "4964fe2371e34e0569c27745027602d65566344dc6bac6c2a363cc20da101a95"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-05/2.md",
+      "role": "output",
+      "sha256": "e31d5db6a67ba100cbd6d94189f0e094a980eca9efeb8bd80299d112512e845e"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-05/3.md",
+      "role": "output",
+      "sha256": "dc91e98fdd7720c95d8a66fab50d2c33447c9475eb79663f5d0ee1e2dba5a415"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-06/1.md",
+      "role": "output",
+      "sha256": "0c4dd672a5ffca1fecbc98013cf6e812e203862eb2ed3d6bd7587e5ebd8bf0c7"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-06/2.md",
+      "role": "output",
+      "sha256": "766329ebe86a01d115648b3ad0ffb18c9dc4cc9c70b73a3e1ed72603377cfa18"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-06/3.md",
+      "role": "output",
+      "sha256": "0c4dd672a5ffca1fecbc98013cf6e812e203862eb2ed3d6bd7587e5ebd8bf0c7"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-07/1.md",
+      "role": "output",
+      "sha256": "7a31ff54cec6df09f725b712d511b250c439e426f5841cbf910e02fabcadaa7b"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-07/2.md",
+      "role": "output",
+      "sha256": "7b12e50b4bf26744809745e6a2dc3b52f38bdc561d5b56ec01cd382860c47d76"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-07/3.md",
+      "role": "output",
+      "sha256": "984dbad7ab0e963355c1625581d5d299195f82f39934bcc77ee9d247e249eb0e"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-08/1.md",
+      "role": "output",
+      "sha256": "04cca1ac89fb2346ec5934d52fe48b5d834ef8d29043f4563339bbae355471fb"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-08/2.md",
+      "role": "output",
+      "sha256": "e1c7d0a67fe98a3b4767fafcd7748b2ab32491252036493244c315b670181b5f"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-08/3.md",
+      "role": "output",
+      "sha256": "1ab14e4b0cd8070dca27544fb99804ac21b72b7ca902652db7252c6862c5bef3"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-09/1.md",
+      "role": "output",
+      "sha256": "674226ef26e7e95e4902dc7458d26c29b2ff1b474dc678939635e5232f2e304e"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-09/2.md",
+      "role": "output",
+      "sha256": "674226ef26e7e95e4902dc7458d26c29b2ff1b474dc678939635e5232f2e304e"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-09/3.md",
+      "role": "output",
+      "sha256": "1aee6a16af6e277e9ce75d39602daca1054a4f17e90efcd06c4c4be165a76fe1"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-10/1.md",
+      "role": "output",
+      "sha256": "189ca0fe648a9c7980cbe4bd14bd023094b206b0b1690c9eebc457140d0a5ecc"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-10/2.md",
+      "role": "output",
+      "sha256": "189ca0fe648a9c7980cbe4bd14bd023094b206b0b1690c9eebc457140d0a5ecc"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-10/3.md",
+      "role": "output",
+      "sha256": "189ca0fe648a9c7980cbe4bd14bd023094b206b0b1690c9eebc457140d0a5ecc"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-11/1.md",
+      "role": "output",
+      "sha256": "4240f94ef9b3227868287b795e5d48c07934e3df252955dc7366790218ef171d"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-11/2.md",
+      "role": "output",
+      "sha256": "4240f94ef9b3227868287b795e5d48c07934e3df252955dc7366790218ef171d"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-11/3.md",
+      "role": "output",
+      "sha256": "4240f94ef9b3227868287b795e5d48c07934e3df252955dc7366790218ef171d"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-12/1.md",
+      "role": "output",
+      "sha256": "54f3cd3f1607a5cf9cb17683578a50b25b044a4b99d3e9c57fd69138a2299d38"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-12/2.md",
+      "role": "output",
+      "sha256": "54f3cd3f1607a5cf9cb17683578a50b25b044a4b99d3e9c57fd69138a2299d38"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-12/3.md",
+      "role": "output",
+      "sha256": "badcbffd9233eadbc5de8a1c897b49f6c850dbd195f09d2972c6264fbe1f689c"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-13/1.md",
+      "role": "output",
+      "sha256": "32dfc3c619d29d370b4fe109dba84a668e4860a6e10edc7fe308f2f26994578d"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-13/2.md",
+      "role": "output",
+      "sha256": "ab448bacec56dcf79e39943be1968f78488a347472cbd6fd32e3a308ea6d762c"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-13/3.md",
+      "role": "output",
+      "sha256": "6c9ff775e3d964af989ce61be7b3413d992ee11b63cdcd6cdfc979649ab98e8a"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-14/1.md",
+      "role": "output",
+      "sha256": "f7bceca64cf5633ee7efc1e32bc92b0820b0e85be4a1e031a3300d5c38571043"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-14/2.md",
+      "role": "output",
+      "sha256": "f7bceca64cf5633ee7efc1e32bc92b0820b0e85be4a1e031a3300d5c38571043"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-14/3.md",
+      "role": "output",
+      "sha256": "f7bceca64cf5633ee7efc1e32bc92b0820b0e85be4a1e031a3300d5c38571043"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-15/1.md",
+      "role": "output",
+      "sha256": "853481d029e8928ada0a6480e1dfa86730c6651d090073049cb2c822e489354a"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-15/2.md",
+      "role": "output",
+      "sha256": "853481d029e8928ada0a6480e1dfa86730c6651d090073049cb2c822e489354a"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-15/3.md",
+      "role": "output",
+      "sha256": "853481d029e8928ada0a6480e1dfa86730c6651d090073049cb2c822e489354a"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-16/1.md",
+      "role": "output",
+      "sha256": "d8ac02614bf2b76dd545964db985cfb15981a36f2e5e29bf3da4222861cfc677"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-16/2.md",
+      "role": "output",
+      "sha256": "d8ac02614bf2b76dd545964db985cfb15981a36f2e5e29bf3da4222861cfc677"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/outputs/inv-16/3.md",
+      "role": "output",
+      "sha256": "d8ac02614bf2b76dd545964db985cfb15981a36f2e5e29bf3da4222861cfc677"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judge.json",
+      "role": "judge",
+      "sha256": "4c259b011bf7780562c5718dcfa0780d15a7c5e13cf83c58871159c61064ec3c"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/summary.json",
+      "role": "summary",
+      "sha256": "fab912e5f83043e3a2e924508c203a5675c4eb889d904d39dc169906b85d73ca"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/log.jsonl",
+      "role": "log",
+      "sha256": "38fa187b898c54f4803544c5c38dd7366f0bdb895e3461a3ba97d6830a500b8c"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-01/1.json",
+      "role": "judgment",
+      "sha256": "a8ab3ca4d994808c64f955c4ca7faee9b1967a087e7ee8fcbe417f0fec204e4f"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-01/2.json",
+      "role": "judgment",
+      "sha256": "af32395beddc4e9f3d7152832bbd2d73b5e95b0b1683a806342bcdbfbeb83f21"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-01/3.json",
+      "role": "judgment",
+      "sha256": "7da9904ed9cd83249b6882ee1c20eb5c94d7e5c18a59c7b0fee5ae3ddb936aba"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-02/1.json",
+      "role": "judgment",
+      "sha256": "01dda7ed657613f0d79f7da1e5d9d65cb2b65e0434f0667bac1c735576cc7022"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-02/2.json",
+      "role": "judgment",
+      "sha256": "70375484dd1ef37844b0c922fc9d2a8ae038fe92a172bdfd9ac219775af0459f"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-02/3.json",
+      "role": "judgment",
+      "sha256": "2a36bf245167ce517bd5c9a9dcb9b8f176dcf7272b0d236bd358c77f2db937b2"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-03/1.json",
+      "role": "judgment",
+      "sha256": "1c5772314e693b686951322a86ee377dd4db5dba36fcba5b0ac9f734d6398e10"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-03/2.json",
+      "role": "judgment",
+      "sha256": "b5447525a8049365f5fa1fbcf2ed96158f6ae52803108a297a8d37d27fb38d00"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-03/3.json",
+      "role": "judgment",
+      "sha256": "9f25b37975cdc4e40cf8f962c4afbf3c7333cfd161f75d677095eac74b799421"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-04/1.json",
+      "role": "judgment",
+      "sha256": "07d753b23f8dc8d70ba01e5b867cfb62ffbe96cf81b9d6b51d0f09683e2d475e"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-04/2.json",
+      "role": "judgment",
+      "sha256": "cd0dcb4efbd9bcdc0bc6becb4beb4416d9d8ad7a8424d167546c68209e3169c1"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-04/3.json",
+      "role": "judgment",
+      "sha256": "8779f42a063defe2c634297846d57df884763c165011fb09a70d9bcd1eb7e674"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-05/1.json",
+      "role": "judgment",
+      "sha256": "634f1be708352ede550e9fded351ffb4793ad54b3b28a1ae0d1174a66131ff3d"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-05/2.json",
+      "role": "judgment",
+      "sha256": "8029429d50e29418cbb7ce1b2b856ac9251eb7f3d897252744177d21e5bb517b"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-05/3.json",
+      "role": "judgment",
+      "sha256": "fb65382c30de2b5a8d58af5b9ae5e45d123c975303ed68b39d99ecc4e2d22cb8"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-06/1.json",
+      "role": "judgment",
+      "sha256": "4f74406143c2e834058a7d376b79fa77ce9f6441fa83074fd2e1b52254d86bd3"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-06/2.json",
+      "role": "judgment",
+      "sha256": "9481be249c07fd628b41cb7f678880ffd3adc9226888714c8194b542fca60385"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-06/3.json",
+      "role": "judgment",
+      "sha256": "6fc772fcffff886970bfdf7e58b52422008ea91f592ddb1756d23a1cf92a3f77"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-07/1.json",
+      "role": "judgment",
+      "sha256": "34132a6bcf78acf7495c1ba7a070cec841ca4d9dd086f22ddc9b0535008fd709"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-07/2.json",
+      "role": "judgment",
+      "sha256": "06ab4c03d2c9738a2f5cdd9ab8b5b4e72f21e5a0aba09caa2a353a3fd48f28c1"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-07/3.json",
+      "role": "judgment",
+      "sha256": "07c7f1c06d3f187360c2ca48bf67f4179ec62d5df6083519df8182dbc24b340a"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-08/1.json",
+      "role": "judgment",
+      "sha256": "45fcf10d617859fb456eb34f560b5a2f67b7d34da07f3ba435f223753f00df01"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-08/2.json",
+      "role": "judgment",
+      "sha256": "17b5e6d31e071bfe5caef4be7ce73cd72ac07be3360585006b5ee1c582fbc85b"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-08/3.json",
+      "role": "judgment",
+      "sha256": "2d330b81b59af3b916080870b6597773045d83d698a08867645c559441ed77c8"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-09/1.json",
+      "role": "judgment",
+      "sha256": "2d21d6ee4bb67c0c70aeb4a4600f4ee53751177147546712e623a6e961129911"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-09/2.json",
+      "role": "judgment",
+      "sha256": "fc1f10239deb6edccfacbf9842496608a59554a4fc7140472f9b6351b8b01021"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-09/3.json",
+      "role": "judgment",
+      "sha256": "3f49208ccf2a92d8b68eb059f80c8a9a9d417712bfca5092b119451e6db13ecb"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-10/1.json",
+      "role": "judgment",
+      "sha256": "76e1b0d09b1966c91822451158a91ab54fb92424feb4d42f96e9972d8d26b70e"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-10/2.json",
+      "role": "judgment",
+      "sha256": "2340d307d154553ad7f03ac83290a0790464746c9324a04679678b90ab40f7b6"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-10/3.json",
+      "role": "judgment",
+      "sha256": "182445c6ec5aaf35e5509c845f1b1a315b171fcf967f482590aba2dffb63a5d3"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-11/1.json",
+      "role": "judgment",
+      "sha256": "eb43b3850156f423bb76bfaaef3fdf2e918eef0bbe7d66e7f34ca98f563391f4"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-11/2.json",
+      "role": "judgment",
+      "sha256": "74bcfd7530c308d66706c220e2e3968aebe251ac056a933d8d6dca681490e300"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-11/3.json",
+      "role": "judgment",
+      "sha256": "3ef7cb35cab6c3d28c8e2413640267078490b6fe0eacdac60a2edf8a86072f38"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-12/1.json",
+      "role": "judgment",
+      "sha256": "820abb89e6820356ae6d8442f0e9cebb86ee72306fc94c9e8e742ffac9826628"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-12/2.json",
+      "role": "judgment",
+      "sha256": "4a6bf8fda83ccfae5894512c6dd0b6571f709796a05ad7de9fcd041855a39bb3"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-12/3.json",
+      "role": "judgment",
+      "sha256": "42a1bc5704083c89864ca967305ab20efee3515eee5168866da4c6ed39d2bf2d"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-13/1.json",
+      "role": "judgment",
+      "sha256": "b485151809c5c1a24cdf079f3fe639e790531bb7ef6e42860d13cc36098fda99"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-13/2.json",
+      "role": "judgment",
+      "sha256": "59d9dfb0ba7489c41e0c5514f4cc9f961ad8ca3b12d82dacebba376f6c252202"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-13/3.json",
+      "role": "judgment",
+      "sha256": "e5d4e5c9b41e094ceb09b1665ce807e86bf3516699753c16e1976e717a8caac7"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-14/1.json",
+      "role": "judgment",
+      "sha256": "0cafedaa319807551644e7a1d120ae376e5925385795a4a3a7e2ff1efd5ad1b9"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-14/2.json",
+      "role": "judgment",
+      "sha256": "44857f88e961516ca8a7c9b40bffb2d62b68422236099aa226dff16e163936bd"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-14/3.json",
+      "role": "judgment",
+      "sha256": "bebee4d6dd86a7783b8c870165289de6542394dce3ac5e8755b12f15fa41969e"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-15/1.json",
+      "role": "judgment",
+      "sha256": "e44dd8b11908a8de1308276c0ebb209873ce2869ca9f3d6a955826d43d6bf257"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-15/2.json",
+      "role": "judgment",
+      "sha256": "a7149478d7e7c5030bcb14b58e152f2aa40d8ecfd28161e6d6b34c66a1958659"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-15/3.json",
+      "role": "judgment",
+      "sha256": "0a91d9cb1e1d9da1b08b41549cb6743d6e4d265a4475eb320496ead8e1c8c0b5"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-16/1.json",
+      "role": "judgment",
+      "sha256": "c034978cf68fe1fc29bf374fb2b19749db84433b3d68678d9ba09677a3385843"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-16/2.json",
+      "role": "judgment",
+      "sha256": "7c2fc8f1397ea8ad0b9b3e5e3ec626a27a6816d8919b0f4afe7fa38cac49bd68"
+    },
+    {
+      "path": "runs/v1/20260925T224935.844413Z-api/judge-20260925T225057.946332Z/judgments/inv-16/3.json",
+      "role": "judgment",
+      "sha256": "60b398aedb6749ebfca0be9ef3ba11274fbb972475648423059de732a143e1d1"
+    }
+  ],
+  "misses": [],
+  "mode": "api",
+  "project": {
+    "root_marker": "skillgate.yaml"
+  },
+  "prompts": {
+    "executor.v1": "614c00967fa0373423ff86698993eeff56aa820021e1e5f564d5c72a8d8054b2",
+    "judge.v1": "b21566561723da9c6ecc89694ed211b1ed72d0eb8f2cc95d25eaf3f668414f2d"
+  },
+  "reasons": [
+    "holdout: 4 of 5 cases passed on every repeat (0 failed, 1 flaky, 0 ERROR)",
+    "JUDGE UNCALIBRATED: no calibration record for this judge (model, settings and prompt); run `skillgate calibrate`"
+  ],
+  "references": [
+    {
+      "path": "invoice-skill/reference/change-order-CO-17.md",
+      "sha256": "47ff381f71d8812105c4cc399186e64f6ab30994b655a4f3297755e445c1d0fd"
+    },
+    {
+      "path": "invoice-skill/reference/contract-amendment-2026-08.md",
+      "sha256": "2352c07495120944c885524107901f4e813e86a24dead03e8afbbc34cca3d016"
+    },
+    {
+      "path": "invoice-skill/reference/prior-invoices.md",
+      "sha256": "08e8eac9a01bbf9069b94775087967c4284150e0ea07129ea0bb47dd5b9808b1"
+    },
+    {
+      "path": "invoice-skill/reference/vendor-contract.md",
+      "sha256": "13f1d8f717125b66dd6a8f5945c30d72c206bc90d8bd70727c7a65d9e5379cc2"
+    }
+  ],
+  "results": {
+    "by_split": {
+      "dev": {
+        "cases": 11,
+        "error_cases": 0,
+        "error_judgments": 0,
+        "failed": 0,
+        "flaky": 0,
+        "passed": 11
+      },
+      "holdout": {
+        "cases": 5,
+        "error_cases": 0,
+        "error_judgments": 0,
+        "failed": 0,
+        "flaky": 1,
+        "passed": 4
+      }
+    },
+    "per_criterion": {
+      "C1": {
+        "ERROR": 0,
+        "FAIL": 1,
+        "PASS": 47,
+        "failing_cases": [
+          "inv-09"
+        ]
+      },
+      "C2": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 48,
+        "failing_cases": []
+      },
+      "C3": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 48,
+        "failing_cases": []
+      },
+      "C4": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 48,
+        "failing_cases": []
+      },
+      "C5": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 48,
+        "failing_cases": []
+      },
+      "C6": {
+        "ERROR": 0,
+        "FAIL": 0,
+        "PASS": 48,
+        "failing_cases": []
+      }
+    },
+    "totals": {
+      "ERROR": 0,
+      "FAIL": 1,
+      "PASS": 398,
+      "judgments": 399
+    }
+  },
+  "run": {
+    "cases": [
+      {
+        "id": "inv-01",
+        "split": "dev"
+      },
+      {
+        "id": "inv-02",
+        "split": "holdout"
+      },
+      {
+        "id": "inv-03",
+        "split": "holdout"
+      },
+      {
+        "id": "inv-04",
+        "split": "dev"
+      },
+      {
+        "id": "inv-05",
+        "split": "dev"
+      },
+      {
+        "id": "inv-06",
+        "split": "dev"
+      },
+      {
+        "id": "inv-07",
+        "split": "dev"
+      },
+      {
+        "id": "inv-08",
+        "split": "dev"
+      },
+      {
+        "id": "inv-09",
+        "split": "holdout"
+      },
+      {
+        "id": "inv-10",
+        "split": "dev"
+      },
+      {
+        "id": "inv-11",
+        "split": "holdout"
+      },
+      {
+        "id": "inv-12",
+        "split": "dev"
+      },
+      {
+        "id": "inv-13",
+        "split": "holdout"
+      },
+      {
+        "id": "inv-14",
+        "split": "dev"
+      },
+      {
+        "id": "inv-15",
+        "split": "dev"
+      },
+      {
+        "id": "inv-16",
+        "split": "dev"
+      }
+    ],
+    "created_at": "2026-09-25T22:49:35Z",
+    "judge_id": "judge-20260925T225057.946332Z",
+    "judged_at": "2026-09-25T22:52:01Z",
+    "k": 3,
+    "run_id": "20260925T224935.844413Z-api"
+  },
+  "run_coverage": {
+    "golden_cases": 16,
+    "in_run": 16
+  },
+  "schema_version": 1,
+  "skill": {
+    "name": "invoice-review",
+    "path": "invoice-skill/v1/skill.md",
+    "sha256": "f292167936a1b892a28fc3cafd0c277c4f2a9fbb533e02f2e026fb9f1391502b",
+    "version": "1.0.0"
+  },
+  "split_problems": [],
+  "verdict": "NOT VERIFIED",
+  "warnings": []
+}

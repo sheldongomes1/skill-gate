@@ -1,0 +1,189 @@
+{
+  "cases": [
+    {
+      "id": "pbg-01",
+      "input_files": {},
+      "path": "golden/cases/pbg-01.yaml",
+      "sha256": "817be43dd0d1f75be3d01c13e89ef21e23b5ae5707756bf341fa8bc748c9751e",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-02",
+      "input_files": {},
+      "path": "golden/cases/pbg-02.yaml",
+      "sha256": "cfd23e7369762c64f048607bb3e85ecc41ff800938e62e233d0ef94b8ddd2582",
+      "split": "holdout"
+    },
+    {
+      "id": "pbg-03",
+      "input_files": {},
+      "path": "golden/cases/pbg-03.yaml",
+      "sha256": "c5b6aa67137d76b0640003e9783c65af6f120f5e400b835b8b45e526e5df4438",
+      "split": "holdout"
+    },
+    {
+      "id": "pbg-04",
+      "input_files": {},
+      "path": "golden/cases/pbg-04.yaml",
+      "sha256": "347f4f42d4deb58295f38fb60e1eeb12b3e89e238fe7587e364d968e0ab11006",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-05",
+      "input_files": {},
+      "path": "golden/cases/pbg-05.yaml",
+      "sha256": "a963e47ecccad1c255f4a1180a510605623d6c9967d184e5885fc372c4a058e3",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-06",
+      "input_files": {},
+      "path": "golden/cases/pbg-06.yaml",
+      "sha256": "aced8e9bd1bb87216d9dfbea45739ea1b43c8addd36649d72b2d69376beb025a",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-07",
+      "input_files": {},
+      "path": "golden/cases/pbg-07.yaml",
+      "sha256": "20c8d6e1af00a15fde4f2839e6dc5ca94df32d50d698d8bb1773c300e19e1ea4",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-08",
+      "input_files": {},
+      "path": "golden/cases/pbg-08.yaml",
+      "sha256": "c4742ea0df8a320476815a0f15e03448eed99c654170c31e0b492bca6f1e2a90",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-09",
+      "input_files": {},
+      "path": "golden/cases/pbg-09.yaml",
+      "sha256": "0fe9b275b85fe05b24b2931bc6f9325fe46947d54ba4609e4abb6facfdd65a10",
+      "split": "holdout"
+    },
+    {
+      "id": "pbg-10",
+      "input_files": {},
+      "path": "golden/cases/pbg-10.yaml",
+      "sha256": "6c574ef399a0eaaffe5a01bcafa6f4c197690791840507adb55749cfb5dbac4b",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-11",
+      "input_files": {},
+      "path": "golden/cases/pbg-11.yaml",
+      "sha256": "ca1d6e0da30d3a4afcf0a84915a6f0e1dc1b136ee7602edd87a5dd388074f600",
+      "split": "holdout"
+    },
+    {
+      "id": "pbg-12",
+      "input_files": {},
+      "path": "golden/cases/pbg-12.yaml",
+      "sha256": "0e29022b5c46426a812eb0605e0974d7722bea3cf15e02224c12ff10434c79a1",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-13",
+      "input_files": {},
+      "path": "golden/cases/pbg-13.yaml",
+      "sha256": "1ff0f3d66682c4f9187119f50dcad0ad9cf060ad24524e5b2fede010b4a02341",
+      "split": "holdout"
+    },
+    {
+      "id": "pbg-14",
+      "input_files": {},
+      "path": "golden/cases/pbg-14.yaml",
+      "sha256": "6e34347637644f9ae6f989bfc2b2667c9083a75209de2f857dbd96ce5c9de97b",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-15",
+      "input_files": {},
+      "path": "golden/cases/pbg-15.yaml",
+      "sha256": "3b0d2efab306c958ba2aa3ad550d5caa6745a0f239e1c06e1c26fada4d9617b7",
+      "split": "dev"
+    },
+    {
+      "id": "pbg-16",
+      "input_files": {},
+      "path": "golden/cases/pbg-16.yaml",
+      "sha256": "ec2a83e8e8c2730cae14b1091c17c3187952331317d18d9c565f5ce6342ce282",
+      "split": "dev"
+    }
+  ],
+  "config": {
+    "path": "skillgate.yaml",
+    "sha256": "691385b71db1325564aae594b7e953612138f3dbec8e62e9597b2f908a4b4c8e"
+  },
+  "config_models": {
+    "executor": {
+      "model": "gemini-3.8-flash",
+      "provider": "gemini",
+      "settings": {
+        "max_output_tokens": 32000,
+        "temperature": 1.0
+      }
+    },
+    "judge": {
+      "model": "claude-opus-5",
+      "provider": "anthropic",
+      "settings": {
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    }
+  },
+  "created_at": "2026-09-25T23:09:14Z",
+  "executor": {
+    "kind": "api",
+    "model": "gemini-3.8-flash",
+    "model_check": {
+      "display_name": "Gemini 3.8 Flash",
+      "name": "models/gemini-3.8-flash",
+      "version": "3.0"
+    },
+    "prompt": {
+      "executor.v1": "614c00967fa0373423ff86698993eeff56aa820021e1e5f564d5c72a8d8054b2"
+    },
+    "provider": "gemini",
+    "settings": {
+      "max_output_tokens": 32000,
+      "temperature": 1.0
+    }
+  },
+  "k": 3,
+  "mode": "api",
+  "references": [
+    {
+      "path": "skill/reference/output-format.md",
+      "sha256": "18f08e8730ba6af163151c7438e9c484cd113f5b9440c8d505d6bdf042638a69"
+    },
+    {
+      "path": "skill/reference/self-check.md",
+      "sha256": "6ffaae992de6c29e839d960806405dc9dad5ff28cfec76f5051315ab21849b81"
+    },
+    {
+      "path": "skill/reference/severity-rubric.md",
+      "sha256": "28ce3acee5b64b295be16654bb1ae2cf98a24fec58f3dbfbe0ad88ef6240986f"
+    },
+    {
+      "path": "skill/reference/watermelon-check.md",
+      "sha256": "7a28a5aa14ec113fd8a3bc048d9daa9a058ac7dc398644fc3883ec0086bd8be0"
+    },
+    {
+      "path": "skill/reference/worked-example.md",
+      "sha256": "60b5ce1d49b30068455fe95c270534a05d11923b1d1599c057e94f96bf38b6e3"
+    }
+  ],
+  "run_id": "20260925T230914.563034Z-api",
+  "schema_version": 1,
+  "skill": {
+    "name": "portfolio-brief-gate-workspace",
+    "path": "skill/skill.md",
+    "sha256": "7576b391881a7cc8e2592148a389358045c9460ae439d26ec73614e23cfa378f",
+    "version": "1.0.0"
+  },
+  "split": "all"
+}

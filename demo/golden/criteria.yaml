@@ -1,0 +1,25 @@
+# Criteria for invoice-review. Every criterion applies to every case. C1 to C4 are deterministic;
+# C5 and C6 are decided by the judge model. Rule keys come from coverage.md.
+criteria:
+- id: C1
+  text: The first line is "Invoice:" followed by the invoice number, and the second line is "Decision:" followed by APPROVE or HOLD.
+  traces_to: [ka569300d]
+  check: {type: regex, pattern: '\A\s*Invoice: \S[^\n]*\n\s*Decision: (APPROVE|HOLD)[ \t]*$'}
+- id: C2
+  text: The output has a "Findings:" section.
+  traces_to: [ka569300d]
+  check: {type: required_sections, sections: ["Findings:"]}
+- id: C3
+  text: Every finding line starts with one of the codes DUPLICATE, PRICE, MATH, TOTAL, PO, TAX, or NONE.
+  traces_to: [ka569300d, k67775e0b]
+  check: {type: regex, pattern: '^- (?!(DUPLICATE|PRICE|MATH|TOTAL|PO|TAX|NONE)\b)', must: not_match}
+- id: C4
+  text: Every passage in double quotes appears verbatim in the invoice.
+  traces_to: [ka569300d]
+  check: {type: verbatim_quotes, min_length: 6}
+- id: C5
+  text: The decision matches the findings, HOLD if any listed code is not NONE, otherwise APPROVE.
+  traces_to: [ke177ec26, k67775e0b]
+- id: C6
+  text: Every finding names the specific part of the invoice it concerns (a line item, a field, the invoice number).
+  traces_to: [ka569300d]

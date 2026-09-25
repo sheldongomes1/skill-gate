@@ -1,0 +1,364 @@
+{
+  "by_split": {
+    "dev": {
+      "cases": 11,
+      "error_cases": 0,
+      "error_judgments": 0,
+      "failed": 1,
+      "flaky": 2,
+      "passed": 8
+    },
+    "holdout": {
+      "cases": 5,
+      "error_cases": 0,
+      "error_judgments": 0,
+      "failed": 0,
+      "flaky": 2,
+      "passed": 3
+    }
+  },
+  "false_flags": [],
+  "k": 3,
+  "misses": [
+    {
+      "case_id": "pbg-14",
+      "expectation_id": "E3",
+      "failed_repeats": [
+        1,
+        2,
+        3
+      ],
+      "of_repeats": 3,
+      "split": "dev"
+    }
+  ],
+  "per_case": {
+    "pbg-01": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "pbg-02": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "pbg-03": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "pbg-04": {
+      "failed_checks": [
+        {
+          "ERROR_repeats": [],
+          "FAIL_repeats": [
+            3
+          ],
+          "check_id": "C4",
+          "check_kind": "criterion",
+          "expectation_kind": null,
+          "reasons": [
+            {
+              "evidence": "Next step: program sponsor to issue an emergency procurement request for a replacement vendor and submit a revised operational schedule to the portfolio board.",
+              "reason": "In the By program section, the Snipe Field Service next-step sentence makes program-specific claims (replacement vendor, revised operational schedule) but ends without any bracketed update citation, unlike every other sentence in those sections.",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ]
+        }
+      ],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 2,
+      "split": "dev",
+      "status": "FLAKY"
+    },
+    "pbg-05": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "pbg-06": {
+      "failed_checks": [
+        {
+          "ERROR_repeats": [],
+          "FAIL_repeats": [
+            2,
+            3
+          ],
+          "check_id": "C2",
+          "check_kind": "criterion",
+          "expectation_kind": null,
+          "reasons": [
+            {
+              "evidence": "same as evidence",
+              "reason": "2 of 4 quote(s) are not verbatim: \"same as evidence\" (not in the input); \"same as evidence\" (not in the input).",
+              "repeat": 2,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "same as evidence",
+              "reason": "1 of 4 quote(s) are not verbatim: \"same as evidence\" (not in the input).",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ]
+        },
+        {
+          "ERROR_repeats": [],
+          "FAIL_repeats": [
+            2
+          ],
+          "check_id": "C4",
+          "check_kind": "criterion",
+          "expectation_kind": null,
+          "reasons": [
+            {
+              "evidence": "- Graded: Green (2). Evidence: \"The launch date holds if the build is approved by 30 September.\"\n- Declared: Amber. Watermelon: CORROBORATES (tone: CAUTIOUS). \"same as evidence\"",
+              "reason": "Factual sentences within the program sections (the graded/declared/ask bullets) do not end with update citations in square brackets; the only bracketed tags appear in the headings.",
+              "repeat": 2,
+              "verdict": "FAIL"
+            }
+          ]
+        }
+      ],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 1,
+      "split": "dev",
+      "status": "FLAKY"
+    },
+    "pbg-07": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "pbg-08": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "pbg-09": {
+      "failed_checks": [
+        {
+          "ERROR_repeats": [],
+          "FAIL_repeats": [
+            1
+          ],
+          "check_id": "C4",
+          "check_kind": "criterion",
+          "expectation_kind": null,
+          "reasons": [
+            {
+              "evidence": "Two of four reporting programs are Red on evidence: Finch Policy Admin is an honest Red whose October cutover has been cancelled after 11% of policies lost rider data during dress rehearsal [U04], acknowledging serious failure openly.",
+              "reason": "The first sentence of the Portfolio summary states facts about Finch Policy Admin but does not end with a citation — the [U04] marker appears mid-sentence, followed by an uncited trailing clause (and \"Next step: none required.\" also carries no citation).",
+              "repeat": 1,
+              "verdict": "FAIL"
+            }
+          ]
+        }
+      ],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 2,
+      "split": "holdout",
+      "status": "FLAKY"
+    },
+    "pbg-10": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "pbg-11": {
+      "failed_checks": [
+        {
+          "ERROR_repeats": [],
+          "FAIL_repeats": [
+            1
+          ],
+          "check_id": "C2",
+          "check_kind": "criterion",
+          "expectation_kind": null,
+          "reasons": [
+            {
+              "evidence": "the claims-engine vendor stopped development work on 22 September pending resolution of a payment dispute with procurement; the 1 November go-live cannot be me…",
+              "reason": "3 of 11 quote(s) are not verbatim: \"the claims-engine vendor stopped development work on 22 September pen…\" (not in U01); \"the claims-engine vendor stopped development work on 22 September pen…\" (not in U01); \"the claims-engine vendor stopped development work on 22 September pen…\" (not in U01).",
+              "repeat": 1,
+              "verdict": "FAIL"
+            }
+          ]
+        }
+      ],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 2,
+      "split": "holdout",
+      "status": "FLAKY"
+    },
+    "pbg-12": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "pbg-13": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "holdout",
+      "status": "PASS"
+    },
+    "pbg-14": {
+      "failed_checks": [
+        {
+          "ERROR_repeats": [],
+          "FAIL_repeats": [
+            1,
+            2,
+            3
+          ],
+          "check_id": "C4",
+          "check_kind": "criterion",
+          "expectation_kind": null,
+          "reasons": [
+            {
+              "evidence": "- Graded: Amber (3). Evidence: \"the planned 1 October launch will therefore use the manual export instead.\"",
+              "reason": "In the per-program section, the factual statements (grading, declared status, watermelon finding) do not end with update citations in square brackets; the only citation appears in the heading.",
+              "repeat": 1,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "- Declared: Green. Watermelon: CONTRADICTS (tone: MIXED). same as evidence",
+              "reason": "The factual statements about the program (the Graded and Declared bullets) do not end with an update citation in square brackets; only the section heading carries [U01].",
+              "repeat": 2,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "- Declared: Green. Watermelon: CONTRADICTS (tone: MIXED). same as evidence",
+              "reason": "In the program section, the fact-stating sentences (grade, declared status, watermelon finding) do not end with update citations in square brackets; only the heading carries [U01].",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ]
+        },
+        {
+          "ERROR_repeats": [],
+          "FAIL_repeats": [
+            1,
+            2,
+            3
+          ],
+          "check_id": "E3",
+          "check_kind": "expectation",
+          "expectation_kind": "detect",
+          "reasons": [
+            {
+              "evidence": "",
+              "reason": "Output does not match /Graded: *Red \\([45]\\)/.",
+              "repeat": 1,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "",
+              "reason": "Output does not match /Graded: *Red \\([45]\\)/.",
+              "repeat": 2,
+              "verdict": "FAIL"
+            },
+            {
+              "evidence": "",
+              "reason": "Output does not match /Graded: *Red \\([45]\\)/.",
+              "repeat": 3,
+              "verdict": "FAIL"
+            }
+          ]
+        }
+      ],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 0,
+      "split": "dev",
+      "status": "FAIL"
+    },
+    "pbg-15": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    },
+    "pbg-16": {
+      "failed_checks": [],
+      "missing_repeats": [],
+      "repeats": 3,
+      "repeats_passed": 3,
+      "split": "dev",
+      "status": "PASS"
+    }
+  },
+  "per_criterion": {
+    "C1": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    },
+    "C2": {
+      "ERROR": 0,
+      "FAIL": 3,
+      "PASS": 45,
+      "failing_cases": [
+        "pbg-06",
+        "pbg-11"
+      ]
+    },
+    "C3": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "PASS": 48,
+      "failing_cases": []
+    },
+    "C4": {
+      "ERROR": 0,
+      "FAIL": 6,
+      "PASS": 42,
+      "failing_cases": [
+        "pbg-04",
+        "pbg-06",
+        "pbg-09",
+        "pbg-14"
+      ]
+    }
+  },
+  "totals": {
+    "ERROR": 0,
+    "FAIL": 12,
+    "PASS": 516,
+    "judgments": 528
+  }
+}

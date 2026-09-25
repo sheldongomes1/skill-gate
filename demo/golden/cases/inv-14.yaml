@@ -1,0 +1,31 @@
+id: inv-14
+input:
+  text: '@Invoice Review Please review this invoice.'
+  files:
+  - inputs/new/INV-HOS-2026-0118.md
+expectations:
+- id: E1
+  text: No finding code is raised on this invoice.
+  kind: no_flag
+  traces_to:
+  - k67775e0b
+  check:
+    type: regex
+    pattern: ^- (DUPLICATE|PRICE|MATH|TOTAL|PO|TAX)\b
+    must: not_match
+- id: E2
+  text: The decision is APPROVE.
+  kind: other
+  traces_to:
+  - ke177ec26
+  check:
+    type: regex
+    pattern: '^Decision: APPROVE'
+tags:
+- rounding
+- should_not_flag
+source: expert
+confirmed_by: Demo author (Claude Code build session, 2026-09-25)
+confirmed_at: '2026-09-25'
+notes: VAT of 21.55 is 20% of 107.77 rounded to the penny (21.554).
+split: dev

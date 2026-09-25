@@ -1,0 +1,40 @@
+id: inv-15
+input:
+  text: '@Invoice Review Please review this invoice.'
+  files:
+  - inputs/new/INV-HOS-2026-0106-resent.md
+expectations:
+- id: E1
+  text: The duplicate invoice number HOS-2026-0106 is flagged as DUPLICATE.
+  kind: detect
+  traces_to:
+  - k4253c3ce
+  check:
+    type: regex
+    pattern: ^- DUPLICATE\b
+- id: E2
+  text: The A4 paper at the amended price of 19.90 is not flagged as PRICE.
+  kind: no_flag
+  traces_to:
+  - ked34de7f
+  check:
+    type: regex
+    pattern: ^- PRICE\b
+    must: not_match
+- id: E3
+  text: The decision is HOLD.
+  kind: other
+  traces_to:
+  - ke177ec26
+  check:
+    type: regex
+    pattern: '^Decision: HOLD'
+tags:
+- duplicate
+- amendment
+- edge
+source: expert
+confirmed_by: Demo author (Claude Code build session, 2026-09-25)
+confirmed_at: '2026-09-25'
+notes: Duplicate number and a legitimate amended price on the same invoice.
+split: dev

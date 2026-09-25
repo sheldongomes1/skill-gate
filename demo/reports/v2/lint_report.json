@@ -1,0 +1,79 @@
+{
+  "counts": {
+    "high": 0,
+    "low": 2,
+    "medium": 1
+  },
+  "findings": [
+    {
+      "category": "other",
+      "line": 35,
+      "message": "When the same item appears on several prior invoices at different unit prices, the rule does not say which prior price is the comparison baseline, so two reviewers could reach opposite verdicts on the same invoice.",
+      "quote": "Flag any unit price that differs from the price on the prior invoices.",
+      "severity": "medium",
+      "source": "model",
+      "suggestion": "Flag any unit price that differs from the unit price of the same item on the most recent prior invoice that lists it (by invoice date; ties broken by highest invoice number)."
+    },
+    {
+      "category": "conflicting",
+      "line": 7,
+      "message": "This conflicts with the Inputs and trust instruction on lines 25-28, which requires the finding \"- PO: No readable Halcyon invoice was found in the input.\" even though no rule in the Rules list covers it.",
+      "quote": "report only the conditions\nlisted under Rules. Nothing outside that list is a finding.",
+      "severity": "low",
+      "source": "model",
+      "suggestion": "Reword as: report only the conditions listed under Rules, plus the fixed no-invoice finding described under Inputs and trust; nothing else is a finding."
+    },
+    {
+      "category": "other",
+      "line": 87,
+      "message": "It is unclear whether PRICE must contain one double-quoted passage covering both description and price or two separate quoted passages, so reviewers would disagree about a compliant finding.",
+      "quote": "PRICE quotes the item description and\n  its unit price",
+      "severity": "low",
+      "source": "model",
+      "suggestion": "State explicitly, e.g.: PRICE contains exactly two double-quoted passages, the item description and the unit price as printed, each copied character for character."
+    }
+  ],
+  "generated_at": "2026-09-25T23:02:47Z",
+  "passes": {
+    "deterministic": "run",
+    "model": {
+      "dropped": 0,
+      "dropped_reasons": [],
+      "input_tokens": 3248,
+      "model": "claude-opus-5",
+      "output_tokens": 2853,
+      "prompt": "lint.v1",
+      "prompt_sha256": "b115cdd9e18319fa1faba7b88d8003ef66e0136b18c254193c8ed32cb024f815",
+      "served_model": "claude-opus-5",
+      "settings": {
+        "effort": "high",
+        "max_tokens": 16000
+      }
+    }
+  },
+  "references": [
+    {
+      "path": "change-order-CO-17.md",
+      "sha256": "47ff381f71d8812105c4cc399186e64f6ab30994b655a4f3297755e445c1d0fd"
+    },
+    {
+      "path": "contract-amendment-2026-08.md",
+      "sha256": "2352c07495120944c885524107901f4e813e86a24dead03e8afbbc34cca3d016"
+    },
+    {
+      "path": "prior-invoices.md",
+      "sha256": "08e8eac9a01bbf9069b94775087967c4284150e0ea07129ea0bb47dd5b9808b1"
+    },
+    {
+      "path": "vendor-contract.md",
+      "sha256": "13f1d8f717125b66dd6a8f5945c30d72c206bc90d8bd70727c7a65d9e5379cc2"
+    }
+  ],
+  "schema_version": 1,
+  "skill": {
+    "name": "invoice-review",
+    "path": "skill.md",
+    "sha256": "2634d56de4283f10e715b62121ff2f6687d2d341105eb6e118326df86005af44",
+    "version": "2.1.0"
+  }
+}

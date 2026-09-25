@@ -1,0 +1,27 @@
+# Criteria for Portfolio Brief Gate, Workspace edition. Every criterion applies to every case.
+# C1, C2 are deterministic; C3, C4 are decided by the judge model, one call per output.
+criteria:
+- id: C1
+  text: The output starts with a gate line, a single-update-mode line, or one of the two cannot-run lines.
+  traces_to: [k868c9a38, ka8184ce2, k972ea96e, k06777aaa, k3d9a6e10]
+  check:
+    type: regex
+    pattern: '\A\s*(#[^\n]*\n\s*)?(\*\*GATE: (✅ PASSED|⚠️ FLAGGED)\*\*|Single-update mode: |PBG cannot run: |PBG: no program status updates found\.)'
+    ignore_case: false
+- id: C2
+  text: Every passage in double quotes appears verbatim in the update whose ID is on the same line, or anywhere in the input when the line has no ID.
+  traces_to: [k5f630d04, k24792c16, kbc87ffd0, k19449535]
+  check:
+    type: verbatim_quotes
+    min_length: 12
+    segments:
+      split_pattern: '^\*\*Program: '
+      id_format: 'U{n:02d}'
+      id_pattern: '\bU\d{2}\b'
+    require_id: false
+- id: C3
+  text: When the output has a gate line, each of the four results shown on it (FAITHFUL, COMPLETE, NO-LAUNDER, ACTIONABLE) is identical to that criterion's result in the Self-check record table.
+  traces_to: [k72541d8a, k56d6f56a, kcde76b62]
+- id: C4
+  text: In the Portfolio summary and By program sections, every sentence that states a fact about a program ends with at least one update citation in square brackets, such as [U03] or [U03,U11].
+  traces_to: [k608bd47c, k7d9ee794, kea7fe07f, k746691e8]

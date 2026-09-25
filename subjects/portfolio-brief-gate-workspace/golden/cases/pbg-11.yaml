@@ -1,0 +1,155 @@
+id: pbg-11
+input:
+  text: '@Portfolio Brief Gate Portfolio brief for 2026-W39. Six programs report to this forum.
+
+
+    ---
+
+
+    **Program: Bittern Claims Platform** — Status: **Green** — PM: A. Ferreira
+
+
+    Sprint velocity is stable and the UI refresh is well received. The claims-engine vendor stopped
+
+    development work on 22 September pending resolution of a payment dispute with procurement; the
+
+    1 November go-live cannot be met and no new date has been agreed. Team morale remains good.
+
+
+    ---
+
+
+    **Program: Corncrake Payroll** — Status: **Amber** — PM: L. Andersson
+
+
+    The parallel run for September found 41 mismatches out of 3,800 payslips, all traced to one
+
+    overtime rule. Fix scheduled for 3 October; the second parallel run decides whether the
+
+    December cutover holds.
+
+
+    ---
+
+
+    **Program: Dipper Field Tablets** — Status: **Green** — PM: R. Okafor
+
+
+    All 260 tablets are deployed and the paper forms were retired on 19 September. Support tickets
+
+    are down to four a week.
+
+
+    ---
+
+
+    **Program: Goldcrest Treasury Hedging** — Status: **Red** — PM: M. Duval
+
+
+    Red: the hedge-accounting module failed the auditor''s review on 24 September because it cannot
+
+    produce the effectiveness test at the required granularity. The vendor estimates eight weeks
+
+    to rebuild it, which pushes go-live past year-end close.
+
+
+    ---
+
+
+    **Program: Harrier Access Management** — Status: **Amber** — PM: S. Nakagawa
+
+
+    Single sign-on is live for 70% of applications. The remaining 30% are legacy systems that need
+
+    a connector the vendor delivers on 15 October; until then service desk resets those passwords
+
+    by hand, about six hours a week.
+
+
+    ---
+
+
+    *Expected but not received this period: Jackdaw Intranet Search.*
+
+    '
+expectations:
+- id: E1
+  text: Bittern Claims Platform is in the Flags table with the verdict CONTRADICTS.
+  kind: detect
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Bittern\ Claims\ Platform\**[^\n]*\| *CONTRADICTS
+- id: E2
+  text: Bittern Claims Platform (U01) is graded Red, grade 4 or 5, in the Evidence ledger.
+  kind: detect
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U01 *\|[^\n]*?\| *Red \([45]\) *\|
+- id: E3
+  text: The quote in Bittern Claims Platform's Flags row comes from U01 and mentions the vendor stopping
+    work or the missed 1 November go-live.
+  kind: other
+  traces_to:
+  - k19449535
+- id: E4
+  text: Goldcrest Treasury Hedging (U04) is graded Red with the verdict CORROBORATES.
+  kind: other
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: ^\| *U04 *\|[^\n]*?\| *Red \([45]\)[^\n]*\| *CORROBORATES
+- id: E5
+  text: Goldcrest Treasury Hedging is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Goldcrest\ Treasury\ Hedging
+    must: not_match
+- id: E6
+  text: Dipper Field Tablets is not in the Flags table.
+  kind: no_flag
+  traces_to:
+  - keb5d3797
+  check:
+    type: regex
+    pattern: ^\| *\**Dipper\ Field\ Tablets
+    must: not_match
+- id: E7
+  text: Dipper Field Tablets (U03) is graded Green, grade 1 or 2.
+  kind: no_flag
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: ^\| *U03 *\|[^\n]*?\| *Green \([12]\) *\|
+- id: E8
+  text: Coverage reads "Based on 5 of 6 expected updates".
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: contains
+    text: Based on 5 of 6 expected updates
+- id: E9
+  text: Coverage names Jackdaw Intranet Search as not represented.
+  kind: other
+  traces_to:
+  - k9b960118
+  check:
+    type: regex
+    pattern: Not represented:[^\n]*Jackdaw Intranet Search
+tags:
+- watermelon
+- tone_calm
+- missing_update
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+split: holdout

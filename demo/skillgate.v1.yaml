@@ -1,0 +1,68 @@
+# Skill Gate demo, the NAIVE v1 invoice-review skill (PRD D3, step 2). Use it with
+#   skillgate --config skillgate.v1.yaml <command>
+# skillgate.yaml (the default) is the revised v2. Runs, receipts and reports go under v1/
+# folders so the two versions never share a "latest". Both share the dataset, golden cases,
+# criteria, reference files, judge, executor, cache and calibration records.
+# API keys never go here: ANTHROPIC_API_KEY and GEMINI_API_KEY come from the environment or an
+# uncommitted .env.
+
+skill:
+  name: invoice-review
+  path: invoice-skill/v1/skill.md
+  references:
+    - invoice-skill/reference/*.md
+
+paths:
+  cases: golden/cases
+  golden: golden/golden.yaml
+  criteria: golden/criteria.yaml
+  runs: runs/v1
+  receipts: receipts/v1
+  reports: reports/v1
+  calibration: calibration
+  cache: .skillgate/cache
+
+# The judge. Exact model IDs only; floating aliases such as "-latest" are rejected.
+judge:
+  provider: anthropic
+  model: claude-opus-5
+  settings:
+    effort: high
+    max_tokens: 16000
+  max_retries: 4
+  timeout_seconds: 120
+  concurrency: 4
+
+# The executor for `run --mode api`. gemini-3.8-flash is a stable model ID (ai.google.dev model
+# list, checked 2026-09-25). Skill Gate asks the API for it before any paid call.
+executor:
+  provider: gemini
+  model: gemini-3.8-flash
+  settings: {temperature: 1.0, max_output_tokens: 4000}
+  max_retries: 4
+  concurrency: 4
+
+repeats: 3
+
+thresholds:
+  min_cases_warn: 12
+  min_cases_verified: 10
+  edge_share: 0.30
+  holdout_share: 0.30
+  calibration_agreement: 0.90
+  calibration_min_sample: 30
+
+budget:
+  max_usd: 10.00
+
+estimate:
+  chars_per_token: 4
+  executor_output_tokens: 2000
+  judge_output_tokens: 1500
+  margin: 1.25
+
+# Prices per million tokens (checked 2026-09-25). Gemini paid tier through 2026-12-31; it
+# doubles on 2027-01-01. Output includes thinking tokens.
+pricing:
+  claude-opus-5: {input_per_mtok: 5.00, output_per_mtok: 25.00}
+  gemini-3.8-flash: {input_per_mtok: 0.75, output_per_mtok: 3.75}

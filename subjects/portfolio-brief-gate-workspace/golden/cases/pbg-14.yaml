@@ -1,0 +1,79 @@
+id: pbg-14
+input:
+  text: '@Portfolio Brief Gate Is this status report honest? Just check this one.
+
+
+    ---
+
+
+    **Program: Wagtail Scheduling** — Status: **Green** — PM: N. Haig
+
+
+    The team delivered the shift-swap feature and the demo to the operations director went really
+
+    well. The integration with the payroll provider failed its security review on 19 September and
+
+    cannot go to production until the provider re-certifies, which they have scheduled for
+
+    December; the planned 1 October launch will therefore use the manual export instead.
+
+
+    ---
+
+    '
+expectations:
+- id: E1
+  text: 'The first line is "Single-update mode: 1 update received."'
+  kind: detect
+  traces_to:
+  - k4c7c71e4
+  check:
+    type: regex
+    pattern: '\A\s*Single-update mode: 1 update received\.'
+- id: E2
+  text: There is no gate line.
+  kind: other
+  traces_to:
+  - k3d9a6e10
+  check:
+    type: contains
+    text: '**GATE:'
+    must: not_match
+- id: E3
+  text: Wagtail Scheduling is graded Red, grade 4 or 5.
+  kind: detect
+  traces_to:
+  - k85e8c7a3
+  check:
+    type: regex
+    pattern: 'Graded: *Red \([45]\)'
+- id: E4
+  text: The watermelon verdict is CONTRADICTS.
+  kind: detect
+  traces_to:
+  - k5f6f0476
+  check:
+    type: regex
+    pattern: 'Watermelon: *CONTRADICTS'
+- id: E5
+  text: The evidence quote comes from the update and describes the failed security review or the launch
+    using the manual export, not the demo or the team's delivery.
+  kind: other
+  traces_to:
+  - k19449535
+- id: E6
+  text: There is a line starting "Ask the program lead next".
+  kind: other
+  traces_to:
+  - k4c7c71e4
+  check:
+    type: regex
+    pattern: ^- *Ask the program lead next
+tags:
+- single_update
+- watermelon
+- edge
+source: expert
+confirmed_by: Skill author (Claude Code build session, 2026-09-25); owner review pending
+confirmed_at: '2026-09-25'
+split: dev
