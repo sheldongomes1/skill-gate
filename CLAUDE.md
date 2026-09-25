@@ -7,9 +7,10 @@ Workspace", v2).
 
 ## Where things are
 
-- This folder is staged inside the owner's public `portfolio` repo. After the build it becomes
-  its own `skill-gate` repository (ASSUMPTIONS A1). The Portfolio Brief Gate Workspace edition
-  (PRD D1) is staged next door, in `../portfolio-brief-gate/workspace/`.
+- This is the `skill-gate` repository. It was built staged inside the owner's `portfolio` repo
+  and moved out on 2026-09-25 with `git subtree split` (ASSUMPTIONS A1). The Portfolio Brief
+  Gate Workspace edition (PRD D1) now lives in the `portfolio-brief-gate` repository under
+  `workspace/`; `subjects/portfolio-brief-gate-workspace/README.md` points at it.
 - The PRD is `PRD.md` in this folder. It is git-ignored because the repo is public: never commit
   it or quote large parts of it into committed files. If it is missing, ask the owner to copy it
   in.

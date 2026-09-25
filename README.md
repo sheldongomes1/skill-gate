@@ -66,7 +66,7 @@ To see tamper detection, change one character in any file under `runs/*/outputs/
 ## Run it on your computer with your own keys
 
 ```bash
-git clone https://github.com/sheldongomes1/portfolio && cd portfolio/staging/skill-gate
+git clone https://github.com/sheldongomes1/skill-gate && cd skill-gate
 ./setup.sh              # .venv, install, tests, and a .env created from .env.example
 # open .env and paste ANTHROPIC_API_KEY and GEMINI_API_KEY
 . .venv/bin/activate
